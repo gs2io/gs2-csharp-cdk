@@ -40,6 +40,8 @@ namespace Gs2Cdk.Gs2Matchmaking.Model.Options
         public NamespaceEnableCollaborateSeasonRating? enableCollaborateSeasonRating;
         public string collaborateSeasonRatingNamespaceId;
         public int? collaborateSeasonRatingTtl;
+        public NamespaceEnableCollaborateChat? enableCollaborateChat;
+        public string collaborateChatNamespaceId;
         public ScriptSetting changeRatingScript;
         public NotificationSetting joinNotification;
         public NotificationSetting leaveNotification;

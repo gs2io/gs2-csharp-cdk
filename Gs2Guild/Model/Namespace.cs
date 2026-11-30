@@ -21,6 +21,7 @@ using Gs2Cdk.Core.Model;
 using Gs2Cdk.Core.Func;
 using Gs2Cdk.Gs2Guild.Ref;
 using Gs2Cdk.Gs2Guild.Model;
+using Gs2Cdk.Gs2Guild.Model.Enums;
 using Gs2Cdk.Gs2Guild.Model.Options;
 
 namespace Gs2Cdk.Gs2Guild.Model
@@ -46,6 +47,8 @@ namespace Gs2Cdk.Gs2Guild.Model
         public ScriptSetting leaveGuildScript;
         public ScriptSetting changeRoleScript;
         public ScriptSetting deleteGuildScript;
+        public NamespaceEnableCollaborateChat? enableCollaborateChat;
+        public string collaborateChatNamespaceId;
         public LogSetting logSetting;
 
         public Namespace(
@@ -75,6 +78,8 @@ namespace Gs2Cdk.Gs2Guild.Model
             this.leaveGuildScript = options?.leaveGuildScript;
             this.changeRoleScript = options?.changeRoleScript;
             this.deleteGuildScript = options?.deleteGuildScript;
+            this.enableCollaborateChat = options?.enableCollaborateChat;
+            this.collaborateChatNamespaceId = options?.collaborateChatNamespaceId;
             this.logSetting = options?.logSetting;
             stack.AddResource(
                 this
@@ -164,6 +169,13 @@ namespace Gs2Cdk.Gs2Guild.Model
             if (this.deleteGuildScript != null) {
                 properties["DeleteGuildScript"] = this.deleteGuildScript?.Properties(
                 );
+            }
+            if (this.enableCollaborateChat != null) {
+                properties["EnableCollaborateChat"] = this.enableCollaborateChat.Value.Str(
+                );
+            }
+            if (this.collaborateChatNamespaceId != null) {
+                properties["CollaborateChatNamespaceId"] = this.collaborateChatNamespaceId;
             }
             if (this.logSetting != null) {
                 properties["LogSetting"] = this.logSetting?.Properties(

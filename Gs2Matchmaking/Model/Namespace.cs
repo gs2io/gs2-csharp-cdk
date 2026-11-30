@@ -45,6 +45,8 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
         public NamespaceEnableCollaborateSeasonRating? enableCollaborateSeasonRating;
         public string collaborateSeasonRatingNamespaceId;
         public int? collaborateSeasonRatingTtl;
+        public NamespaceEnableCollaborateChat? enableCollaborateChat;
+        public string collaborateChatNamespaceId;
         public ScriptSetting changeRatingScript;
         public NotificationSetting joinNotification;
         public NotificationSetting leaveNotification;
@@ -77,6 +79,8 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
             this.enableCollaborateSeasonRating = options?.enableCollaborateSeasonRating;
             this.collaborateSeasonRatingNamespaceId = options?.collaborateSeasonRatingNamespaceId;
             this.collaborateSeasonRatingTtl = options?.collaborateSeasonRatingTtl;
+            this.enableCollaborateChat = options?.enableCollaborateChat;
+            this.collaborateChatNamespaceId = options?.collaborateChatNamespaceId;
             this.changeRatingScript = options?.changeRatingScript;
             this.joinNotification = options?.joinNotification;
             this.leaveNotification = options?.leaveNotification;
@@ -156,6 +160,13 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
             }
             if (this.collaborateSeasonRatingTtl != null) {
                 properties["CollaborateSeasonRatingTtl"] = this.collaborateSeasonRatingTtl;
+            }
+            if (this.enableCollaborateChat != null) {
+                properties["EnableCollaborateChat"] = this.enableCollaborateChat.Value.Str(
+                );
+            }
+            if (this.collaborateChatNamespaceId != null) {
+                properties["CollaborateChatNamespaceId"] = this.collaborateChatNamespaceId;
             }
             if (this.changeRatingScript != null) {
                 properties["ChangeRatingScript"] = this.changeRatingScript?.Properties(

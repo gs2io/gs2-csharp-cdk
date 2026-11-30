@@ -19,6 +19,7 @@ using System.Linq;
 using Gs2Cdk.Core.Model;
 using Gs2Cdk.Core.Func;
 using Gs2Cdk.Gs2Guild.Model;
+using Gs2Cdk.Gs2Guild.Model.Enums;
 
 namespace Gs2Cdk.Gs2Guild.Model.Options
 {
@@ -41,6 +42,8 @@ namespace Gs2Cdk.Gs2Guild.Model.Options
         public ScriptSetting leaveGuildScript;
         public ScriptSetting changeRoleScript;
         public ScriptSetting deleteGuildScript;
+        public NamespaceEnableCollaborateChat? enableCollaborateChat;
+        public string collaborateChatNamespaceId;
         public LogSetting logSetting;
     }
 }
