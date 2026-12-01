@@ -19,6 +19,7 @@ using System.Linq;
 
 using Gs2Cdk.Core.Model;
 using Gs2Cdk.Gs2Formation.Model;
+using Gs2Cdk.Gs2Formation.Model.Enums;
 using Gs2Cdk.Gs2Formation.Model.Options;
 
 namespace Gs2Cdk.Gs2Formation.Model
@@ -26,16 +27,53 @@ namespace Gs2Cdk.Gs2Formation.Model
     public class PropertyFormModel {
         private string name;
         private SlotModel[] slots;
+        private PropertyFormModelEnableUniquePropertyId? enableUniquePropertyId;
         private string metadata;
+        private string uniquePropertyIdRegex;
 
         public PropertyFormModel(
             string name,
             SlotModel[] slots,
+            PropertyFormModelEnableUniquePropertyId enableUniquePropertyId,
             PropertyFormModelOptions options = null
         ){
             this.name = name;
             this.slots = slots;
+            this.enableUniquePropertyId = enableUniquePropertyId;
             this.metadata = options?.metadata;
+            this.uniquePropertyIdRegex = options?.uniquePropertyIdRegex;
+        }
+
+        public static PropertyFormModel EnableUniquePropertyIdIsEnable(
+            string name,
+            SlotModel[] slots,
+            PropertyFormModelEnableUniquePropertyIdIsEnableOptions options = null
+        ){
+            return (new PropertyFormModel(
+                name,
+                slots,
+                PropertyFormModelEnableUniquePropertyId.Enable,
+                new PropertyFormModelOptions {
+                    metadata = options?.metadata,
+                    uniquePropertyIdRegex = options?.uniquePropertyIdRegex,
+                }
+            ));
+        }
+
+        public static PropertyFormModel EnableUniquePropertyIdIsDisable(
+            string name,
+            SlotModel[] slots,
+            PropertyFormModelEnableUniquePropertyIdIsDisableOptions options = null
+        ){
+            return (new PropertyFormModel(
+                name,
+                slots,
+                PropertyFormModelEnableUniquePropertyId.Disable,
+                new PropertyFormModelOptions {
+                    metadata = options?.metadata,
+                    uniquePropertyIdRegex = options?.uniquePropertyIdRegex,
+                }
+            ));
         }
 
         public Dictionary<string, object> Properties(
@@ -51,6 +89,13 @@ namespace Gs2Cdk.Gs2Formation.Model
             if (this.slots != null) {
                 properties["slots"] = this.slots.Select(v => v?.Properties(
                         )).ToList();
+            }
+            if (this.enableUniquePropertyId != null) {
+                properties["enableUniquePropertyId"] = this.enableUniquePropertyId.Value.Str(
+                );
+            }
+            if (this.uniquePropertyIdRegex != null) {
+                properties["uniquePropertyIdRegex"] = this.uniquePropertyIdRegex;
             }
 
             return properties;
@@ -75,8 +120,17 @@ namespace Gs2Cdk.Gs2Formation.Model
                         _ => null
                     };
                 })() : null,
+                properties.TryGetValue("enableUniquePropertyId", out var enableUniquePropertyId) ? new Func<PropertyFormModelEnableUniquePropertyId>(() =>
+                {
+                    return enableUniquePropertyId switch {
+                        PropertyFormModelEnableUniquePropertyId e => e,
+                        string s => PropertyFormModelEnableUniquePropertyIdExt.New(s),
+                        _ => PropertyFormModelEnableUniquePropertyId.Enable
+                    };
+                })() : default,
                 new PropertyFormModelOptions {
-                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null
+                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
+                    uniquePropertyIdRegex = properties.TryGetValue("uniquePropertyIdRegex", out var uniquePropertyIdRegex) ? (string)uniquePropertyIdRegex : null
                 }
             );
 

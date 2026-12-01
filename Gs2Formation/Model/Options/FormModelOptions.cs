@@ -18,10 +18,12 @@ using System.Linq;
 
 using Gs2Cdk.Core.Model;
 using Gs2Cdk.Gs2Formation.Model;
+using Gs2Cdk.Gs2Formation.Model.Enums;
 
 namespace Gs2Cdk.Gs2Formation.Model.Options
 {
     public class FormModelOptions {
         public string metadata;
+        public string uniquePropertyIdRegex;
     }
 }
