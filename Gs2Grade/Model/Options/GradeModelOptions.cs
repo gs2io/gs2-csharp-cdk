@@ -24,6 +24,7 @@ namespace Gs2Cdk.Gs2Grade.Model.Options
     public class GradeModelOptions {
         public string metadata;
         public DefaultGradeModel[] defaultGrades;
+        public string acquireExperienceSuffix;
         public AcquireActionRate[] acquireActionRates;
     }
 }

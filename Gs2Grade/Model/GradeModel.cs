@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2Grade.Model
         private GradeEntryModel[] gradeEntries;
         private string metadata;
         private DefaultGradeModel[] defaultGrades;
+        private string acquireExperienceSuffix;
         private AcquireActionRate[] acquireActionRates;
 
         public GradeModel(
@@ -42,6 +43,7 @@ namespace Gs2Cdk.Gs2Grade.Model
             this.gradeEntries = gradeEntries;
             this.metadata = options?.metadata;
             this.defaultGrades = options?.defaultGrades;
+            this.acquireExperienceSuffix = options?.acquireExperienceSuffix;
             this.acquireActionRates = options?.acquireActionRates;
         }
 
@@ -61,6 +63,9 @@ namespace Gs2Cdk.Gs2Grade.Model
             }
             if (this.experienceModelId != null) {
                 properties["experienceModelId"] = this.experienceModelId;
+            }
+            if (this.acquireExperienceSuffix != null) {
+                properties["acquireExperienceSuffix"] = this.acquireExperienceSuffix;
             }
             if (this.gradeEntries != null) {
                 properties["gradeEntries"] = this.gradeEntries.Select(v => v?.Properties(
@@ -109,6 +114,7 @@ namespace Gs2Cdk.Gs2Grade.Model
                             _ => null
                         };
                     })() : null,
+                    acquireExperienceSuffix = properties.TryGetValue("acquireExperienceSuffix", out var acquireExperienceSuffix) ? (string)acquireExperienceSuffix : null,
                     acquireActionRates = properties.TryGetValue("acquireActionRates", out var acquireActionRates) ? new Func<AcquireActionRate[]>(() =>
                     {
                         return acquireActionRates switch {
