@@ -33,6 +33,8 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
         private string rankValueString;
         private bool? multiplyValueSpecifyingQuantity;
         private string multiplyValueSpecifyingQuantityString;
+        private bool? useEffectiveRank;
+        private string useEffectiveRankString;
         private string timeOffsetToken;
 
 
@@ -43,6 +45,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             string propertyId,
             long? rankValue = null,
             bool? multiplyValueSpecifyingQuantity = null,
+            bool? useEffectiveRank = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -53,6 +56,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             this.propertyId = propertyId;
             this.rankValue = rankValue;
             this.multiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
+            this.useEffectiveRank = useEffectiveRank;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -65,6 +69,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             string propertyId,
             string rankValue = null,
             string multiplyValueSpecifyingQuantity = null,
+            string useEffectiveRank = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -75,6 +80,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             this.propertyId = propertyId;
             this.rankValueString = rankValue;
             this.multiplyValueSpecifyingQuantityString = multiplyValueSpecifyingQuantity;
+            this.useEffectiveRankString = useEffectiveRank;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -111,6 +117,13 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             } else {
                 if (this.multiplyValueSpecifyingQuantity != null) {
                     properties["multiplyValueSpecifyingQuantity"] = this.multiplyValueSpecifyingQuantity;
+                }
+            }
+            if (this.useEffectiveRankString != null) {
+                properties["useEffectiveRank"] = this.useEffectiveRankString;
+            } else {
+                if (this.useEffectiveRank != null) {
+                    properties["useEffectiveRank"] = this.useEffectiveRank;
                 }
             }
             if (this.timeOffsetToken != null) {
@@ -153,6 +166,14 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
                             _ => false
                         } : null;
                     })(),
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("useEffectiveRank", out var useEffectiveRank) ? useEffectiveRank switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -182,6 +203,10 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("multiplyValueSpecifyingQuantity", out var multiplyValueSpecifyingQuantity) ? multiplyValueSpecifyingQuantity.ToString() : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("useEffectiveRank", out var useEffectiveRank) ? useEffectiveRank.ToString() : null;
                     })(),
                     new Func<string>(() =>
                     {

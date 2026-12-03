@@ -31,6 +31,8 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
         private AcquireAction[] acquireActions;
         private float? baseRate;
         private string baseRateString;
+        private bool? useEffectiveRank;
+        private string useEffectiveRankString;
         private string timeOffsetToken;
 
 
@@ -41,6 +43,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             string rateName,
             AcquireAction[] acquireActions = null,
             float? baseRate = null,
+            bool? useEffectiveRank = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -51,6 +54,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             this.rateName = rateName;
             this.acquireActions = acquireActions;
             this.baseRate = baseRate;
+            this.useEffectiveRank = useEffectiveRank;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -63,6 +67,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             string rateName,
             AcquireAction[] acquireActions = null,
             string baseRate = null,
+            string useEffectiveRank = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -73,6 +78,7 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             this.rateName = rateName;
             this.acquireActions = acquireActions;
             this.baseRateString = baseRate;
+            this.useEffectiveRankString = useEffectiveRank;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -105,6 +111,13 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
             } else {
                 if (this.baseRate != null) {
                     properties["baseRate"] = this.baseRate;
+                }
+            }
+            if (this.useEffectiveRankString != null) {
+                properties["useEffectiveRank"] = this.useEffectiveRankString;
+            } else {
+                if (this.useEffectiveRank != null) {
+                    properties["useEffectiveRank"] = this.useEffectiveRank;
                 }
             }
             if (this.timeOffsetToken != null) {
@@ -143,6 +156,14 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
                             _ => 0
                         } : null;
                     })(),
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("useEffectiveRank", out var useEffectiveRank) ? useEffectiveRank switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -172,6 +193,10 @@ namespace Gs2Cdk.Gs2Experience.StampSheet
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("baseRate", out var baseRate) ? baseRate.ToString() : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("useEffectiveRank", out var useEffectiveRank) ? useEffectiveRank.ToString() : null;
                     })(),
                     new Func<string>(() =>
                     {

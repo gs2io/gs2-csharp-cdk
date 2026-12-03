@@ -33,6 +33,7 @@ namespace Gs2Cdk.Gs2Experience.Model
         private string maxRankCapString;
         private Threshold rankThreshold;
         private string metadata;
+        private LevelSyncSetting levelSync;
         private AcquireActionRate[] acquireActionRates;
 
         public ExperienceModel(
@@ -49,6 +50,7 @@ namespace Gs2Cdk.Gs2Experience.Model
             this.maxRankCap = maxRankCap;
             this.rankThreshold = rankThreshold;
             this.metadata = options?.metadata;
+            this.levelSync = options?.levelSync;
             this.acquireActionRates = options?.acquireActionRates;
         }
 
@@ -67,6 +69,7 @@ namespace Gs2Cdk.Gs2Experience.Model
             this.maxRankCapString = maxRankCap;
             this.rankThreshold = rankThreshold;
             this.metadata = options?.metadata;
+            this.levelSync = options?.levelSync;
             this.acquireActionRates = options?.acquireActionRates;
         }
 
@@ -103,6 +106,10 @@ namespace Gs2Cdk.Gs2Experience.Model
             }
             if (this.rankThreshold != null) {
                 properties["rankThreshold"] = this.rankThreshold?.Properties(
+                );
+            }
+            if (this.levelSync != null) {
+                properties["levelSync"] = this.levelSync?.Properties(
                 );
             }
             if (this.acquireActionRates != null) {
@@ -157,6 +164,14 @@ namespace Gs2Cdk.Gs2Experience.Model
                 })() : null,
                 new ExperienceModelOptions {
                     metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
+                    levelSync = properties.TryGetValue("levelSync", out var levelSync) ? new Func<LevelSyncSetting>(() =>
+                    {
+                        return levelSync switch {
+                            LevelSyncSetting v => v,
+                            Dictionary<string, object> v => LevelSyncSetting.FromProperties(v),
+                            _ => null
+                        };
+                    })() : null,
                     acquireActionRates = properties.TryGetValue("acquireActionRates", out var acquireActionRates) ? new Func<AcquireActionRate[]>(() =>
                     {
                         return acquireActionRates switch {

@@ -110,6 +110,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
             string rateName,
             AcquireAction[] acquireActions = null,
             float? baseRate = null,
+            bool? useEffectiveRank = null,
             string userId = "#{userId}"
         ){
             return (new MultiplyAcquireActionsByUserId(
@@ -119,6 +120,33 @@ namespace Gs2Cdk.Gs2Experience.Ref
                 rateName,
                 acquireActions,
                 baseRate,
+                useEffectiveRank,
+                userId
+            ));
+        }
+
+        public AddLevelSyncCapacityByUserId AddLevelSyncCapacity(
+            string experienceName,
+            int capacity,
+            string userId = "#{userId}"
+        ){
+            return (new AddLevelSyncCapacityByUserId(
+                this.namespaceName,
+                experienceName,
+                capacity,
+                userId
+            ));
+        }
+
+        public SetLevelSyncCapacityByUserId SetLevelSyncCapacity(
+            string experienceName,
+            int capacity,
+            string userId = "#{userId}"
+        ){
+            return (new SetLevelSyncCapacityByUserId(
+                this.namespaceName,
+                experienceName,
+                capacity,
                 userId
             ));
         }
@@ -153,12 +181,26 @@ namespace Gs2Cdk.Gs2Experience.Ref
             ));
         }
 
+        public SubLevelSyncCapacityByUserId SubLevelSyncCapacity(
+            string experienceName,
+            int capacity,
+            string userId = "#{userId}"
+        ){
+            return (new SubLevelSyncCapacityByUserId(
+                this.namespaceName,
+                experienceName,
+                capacity,
+                userId
+            ));
+        }
+
         public VerifyRankByUserId VerifyRank(
             string experienceName,
             VerifyRankByUserIdVerifyType verifyType,
             string propertyId,
             long? rankValue = null,
             bool? multiplyValueSpecifyingQuantity = null,
+            bool? useEffectiveRank = null,
             string userId = "#{userId}"
         ){
             return (new VerifyRankByUserId(
@@ -168,6 +210,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
                 propertyId,
                 rankValue,
                 multiplyValueSpecifyingQuantity,
+                useEffectiveRank,
                 userId
             ));
         }

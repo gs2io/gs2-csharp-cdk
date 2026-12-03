@@ -23,6 +23,7 @@ namespace Gs2Cdk.Gs2Experience.Model.Options
 {
     public class ExperienceModelOptions {
         public string metadata;
+        public LevelSyncSetting levelSync;
         public AcquireActionRate[] acquireActionRates;
     }
 }
