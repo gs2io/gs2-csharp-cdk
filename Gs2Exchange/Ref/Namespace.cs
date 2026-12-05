@@ -87,6 +87,7 @@ namespace Gs2Cdk.Gs2Exchange.Ref
             string rateName,
             int? count = null,
             Config[] config = null,
+            AcquireAction[] revertAcquireActions = null,
             string userId = "#{userId}"
         ){
             return (new CreateAwaitByUserId(
@@ -94,6 +95,7 @@ namespace Gs2Cdk.Gs2Exchange.Ref
                 rateName,
                 count,
                 config,
+                revertAcquireActions,
                 userId
             ));
         }

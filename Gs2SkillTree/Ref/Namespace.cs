@@ -45,25 +45,25 @@ namespace Gs2Cdk.Gs2SkillTree.Ref
         public MarkReleaseByUserId MarkRelease(
             string propertyId,
             string[] nodeModelNames,
+            AcquireAction[] revertAcquireActions = null,
             string userId = "#{userId}"
         ){
             return (new MarkReleaseByUserId(
                 this.namespaceName,
                 propertyId,
                 nodeModelNames,
+                revertAcquireActions,
                 userId
             ));
         }
 
-        public MarkRestrainByUserId MarkRestrain(
+        public MarkResetByUserId MarkReset(
             string propertyId,
-            string[] nodeModelNames,
             string userId = "#{userId}"
         ){
-            return (new MarkRestrainByUserId(
+            return (new MarkResetByUserId(
                 this.namespaceName,
                 propertyId,
-                nodeModelNames,
                 userId
             ));
         }

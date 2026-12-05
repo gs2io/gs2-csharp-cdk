@@ -49,6 +49,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
         public AcquireBigItemByUserId AcquireBigItem(
             string itemName,
             string acquireCount,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireBigItemByUserId(
@@ -56,6 +57,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 this.inventoryName,
                 itemName,
                 acquireCount,
+                ignoreBuff,
                 userId
             ));
         }
@@ -77,6 +79,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
         public ConsumeBigItemByUserId ConsumeBigItem(
             string itemName,
             string consumeCount,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeBigItemByUserId(
@@ -84,6 +87,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 this.inventoryName,
                 itemName,
                 consumeCount,
+                ignoreBuff,
                 userId
             ));
         }

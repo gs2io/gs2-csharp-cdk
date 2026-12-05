@@ -33,6 +33,8 @@ namespace Gs2Cdk.Gs2Exchange.Model
         private int? lockTime;
         private string lockTimeString;
         private AcquireAction[] acquireActions;
+        private RateModelCancelMode? cancelMode;
+        private AcquireAction[] cancelAcquireActions;
 
         public RateModel(
             string name,
@@ -46,6 +48,8 @@ namespace Gs2Cdk.Gs2Exchange.Model
             this.consumeActions = options?.consumeActions;
             this.lockTime = options?.lockTime;
             this.acquireActions = options?.acquireActions;
+            this.cancelMode = options?.cancelMode;
+            this.cancelAcquireActions = options?.cancelAcquireActions;
         }
 
         public static RateModel TimingTypeIsImmediate(
@@ -60,6 +64,7 @@ namespace Gs2Cdk.Gs2Exchange.Model
                     verifyActions = options?.verifyActions,
                     consumeActions = options?.consumeActions,
                     acquireActions = options?.acquireActions,
+                    cancelAcquireActions = options?.cancelAcquireActions,
                 }
             ));
         }
@@ -67,6 +72,7 @@ namespace Gs2Cdk.Gs2Exchange.Model
         public static RateModel TimingTypeIsAwait(
             string name,
             int? lockTime,
+            RateModelCancelMode cancelMode,
             RateModelTimingTypeIsAwaitOptions options = null
         ){
             return (new RateModel(
@@ -74,10 +80,66 @@ namespace Gs2Cdk.Gs2Exchange.Model
                 RateModelTimingType.Await,
                 new RateModelOptions {
                     lockTime = lockTime,
+                    cancelMode = cancelMode,
                     metadata = options?.metadata,
                     verifyActions = options?.verifyActions,
                     consumeActions = options?.consumeActions,
                     acquireActions = options?.acquireActions,
+                    cancelAcquireActions = options?.cancelAcquireActions,
+                }
+            ));
+        }
+
+        public static RateModel CancelModeIsDisabled(
+            string name,
+            RateModelTimingType timingType,
+            RateModelCancelModeIsDisabledOptions options = null
+        ){
+            return (new RateModel(
+                name,
+                timingType,
+                new RateModelOptions {
+                    metadata = options?.metadata,
+                    verifyActions = options?.verifyActions,
+                    consumeActions = options?.consumeActions,
+                    acquireActions = options?.acquireActions,
+                    cancelAcquireActions = options?.cancelAcquireActions,
+                }
+            ));
+        }
+
+        public static RateModel CancelModeIsFixed(
+            string name,
+            RateModelTimingType timingType,
+            RateModelCancelModeIsFixedOptions options = null
+        ){
+            return (new RateModel(
+                name,
+                timingType,
+                new RateModelOptions {
+                    metadata = options?.metadata,
+                    verifyActions = options?.verifyActions,
+                    consumeActions = options?.consumeActions,
+                    acquireActions = options?.acquireActions,
+                    cancelAcquireActions = options?.cancelAcquireActions,
+                }
+            ));
+        }
+
+        public static RateModel CancelModeIsRevert(
+            string name,
+            RateModelTimingType timingType,
+            RateModelCancelModeIsRevertOptions options = null
+        ){
+            return (new RateModel(
+                name,
+                timingType,
+                new RateModelOptions {
+                    metadata = options?.metadata,
+                    verifyActions = options?.verifyActions,
+                    consumeActions = options?.consumeActions,
+                    acquireActions = options?.acquireActions,
+                    cancelAcquireActions = options?.cancelAcquireActions,
                 }
             ));
         }
@@ -113,6 +175,14 @@ namespace Gs2Cdk.Gs2Exchange.Model
             }
             if (this.acquireActions != null) {
                 properties["acquireActions"] = this.acquireActions.Select(v => v?.Properties(
+                        )).ToList();
+            }
+            if (this.cancelMode != null) {
+                properties["cancelMode"] = this.cancelMode.Value.Str(
+                );
+            }
+            if (this.cancelAcquireActions != null) {
+                properties["cancelAcquireActions"] = this.cancelAcquireActions.Select(v => v?.Properties(
                         )).ToList();
             }
 
@@ -168,6 +238,17 @@ namespace Gs2Cdk.Gs2Exchange.Model
                     acquireActions = properties.TryGetValue("acquireActions", out var acquireActions) ? new Func<AcquireAction[]>(() =>
                     {
                         return acquireActions switch {
+                            AcquireAction[] v => v,
+                            List<AcquireAction> v => v.ToArray(),
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            _ => null
+                        };
+                    })() : null,
+                    cancelMode = properties.TryGetValue("cancelMode", out var cancelMode) ? RateModelCancelModeExt.New(cancelMode as string) : null,
+                    cancelAcquireActions = properties.TryGetValue("cancelAcquireActions", out var cancelAcquireActions) ? new Func<AcquireAction[]>(() =>
+                    {
+                        return cancelAcquireActions switch {
                             AcquireAction[] v => v,
                             List<AcquireAction> v => v.ToArray(),
                             Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),

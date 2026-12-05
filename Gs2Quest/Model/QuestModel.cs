@@ -19,6 +19,7 @@ using System.Linq;
 
 using Gs2Cdk.Core.Model;
 using Gs2Cdk.Gs2Quest.Model;
+using Gs2Cdk.Gs2Quest.Model.Enums;
 using Gs2Cdk.Gs2Quest.Model.Options;
 
 namespace Gs2Cdk.Gs2Quest.Model
@@ -26,6 +27,7 @@ namespace Gs2Cdk.Gs2Quest.Model
     public class QuestModel {
         private string name;
         private Contents[] contents;
+        private QuestModelFailedAcquireActionsMode? failedAcquireActionsMode;
         private string metadata;
         private string challengePeriodEventId;
         private AcquireAction[] firstCompleteAcquireActions;
@@ -37,10 +39,12 @@ namespace Gs2Cdk.Gs2Quest.Model
         public QuestModel(
             string name,
             Contents[] contents,
+            QuestModelFailedAcquireActionsMode failedAcquireActionsMode,
             QuestModelOptions options = null
         ){
             this.name = name;
             this.contents = contents;
+            this.failedAcquireActionsMode = failedAcquireActionsMode;
             this.metadata = options?.metadata;
             this.challengePeriodEventId = options?.challengePeriodEventId;
             this.firstCompleteAcquireActions = options?.firstCompleteAcquireActions;
@@ -48,6 +52,48 @@ namespace Gs2Cdk.Gs2Quest.Model
             this.consumeActions = options?.consumeActions;
             this.failedAcquireActions = options?.failedAcquireActions;
             this.premiseQuestNames = options?.premiseQuestNames;
+        }
+
+        public static QuestModel FailedAcquireActionsModeIsFixed(
+            string name,
+            Contents[] contents,
+            QuestModelFailedAcquireActionsModeIsFixedOptions options = null
+        ){
+            return (new QuestModel(
+                name,
+                contents,
+                QuestModelFailedAcquireActionsMode.Fixed,
+                new QuestModelOptions {
+                    metadata = options?.metadata,
+                    challengePeriodEventId = options?.challengePeriodEventId,
+                    firstCompleteAcquireActions = options?.firstCompleteAcquireActions,
+                    verifyActions = options?.verifyActions,
+                    consumeActions = options?.consumeActions,
+                    failedAcquireActions = options?.failedAcquireActions,
+                    premiseQuestNames = options?.premiseQuestNames,
+                }
+            ));
+        }
+
+        public static QuestModel FailedAcquireActionsModeIsRevert(
+            string name,
+            Contents[] contents,
+            QuestModelFailedAcquireActionsModeIsRevertOptions options = null
+        ){
+            return (new QuestModel(
+                name,
+                contents,
+                QuestModelFailedAcquireActionsMode.Revert,
+                new QuestModelOptions {
+                    metadata = options?.metadata,
+                    challengePeriodEventId = options?.challengePeriodEventId,
+                    firstCompleteAcquireActions = options?.firstCompleteAcquireActions,
+                    verifyActions = options?.verifyActions,
+                    consumeActions = options?.consumeActions,
+                    failedAcquireActions = options?.failedAcquireActions,
+                    premiseQuestNames = options?.premiseQuestNames,
+                }
+            ));
         }
 
         public Dictionary<string, object> Properties(
@@ -79,6 +125,10 @@ namespace Gs2Cdk.Gs2Quest.Model
                 properties["consumeActions"] = this.consumeActions.Select(v => v?.Properties(
                         )).ToList();
             }
+            if (this.failedAcquireActionsMode != null) {
+                properties["failedAcquireActionsMode"] = this.failedAcquireActionsMode.Value.Str(
+                );
+            }
             if (this.failedAcquireActions != null) {
                 properties["failedAcquireActions"] = this.failedAcquireActions.Select(v => v?.Properties(
                         )).ToList();
@@ -109,6 +159,14 @@ namespace Gs2Cdk.Gs2Quest.Model
                         _ => null
                     };
                 })() : null,
+                properties.TryGetValue("failedAcquireActionsMode", out var failedAcquireActionsMode) ? new Func<QuestModelFailedAcquireActionsMode>(() =>
+                {
+                    return failedAcquireActionsMode switch {
+                        QuestModelFailedAcquireActionsMode e => e,
+                        string s => QuestModelFailedAcquireActionsModeExt.New(s),
+                        _ => QuestModelFailedAcquireActionsMode.Fixed
+                    };
+                })() : default,
                 new QuestModelOptions {
                     metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
                     challengePeriodEventId = properties.TryGetValue("challengePeriodEventId", out var challengePeriodEventId) ? (string)challengePeriodEventId : null,

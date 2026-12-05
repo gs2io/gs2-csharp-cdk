@@ -76,6 +76,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             long? expiresAt = null,
             bool? createNewItemSet = null,
             string itemSetName = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireItemSetByUserId(
@@ -86,6 +87,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 expiresAt,
                 createNewItemSet,
                 itemSetName,
+                ignoreBuff,
                 userId
             ));
         }
@@ -142,6 +144,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             string itemName,
             long consumeCount,
             string itemSetName = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeItemSetByUserId(
@@ -150,6 +153,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 itemName,
                 consumeCount,
                 itemSetName,
+                ignoreBuff,
                 userId
             ));
         }

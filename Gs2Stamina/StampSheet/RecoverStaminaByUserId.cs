@@ -28,6 +28,8 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
         private string userId;
         private int recoverValue;
         private string recoverValueString;
+        private bool? ignoreBuff;
+        private string ignoreBuffString;
         private string timeOffsetToken;
 
 
@@ -35,6 +37,7 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
             string namespaceName,
             string staminaName,
             int recoverValue,
+            bool? ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -42,6 +45,7 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
             this.namespaceName = namespaceName;
             this.staminaName = staminaName;
             this.recoverValue = recoverValue;
+            this.ignoreBuff = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -51,6 +55,7 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
             string namespaceName,
             string staminaName,
             string recoverValue,
+            string ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -58,6 +63,7 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
             this.namespaceName = namespaceName;
             this.staminaName = staminaName;
             this.recoverValueString = recoverValue;
+            this.ignoreBuffString = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -80,6 +86,13 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
             } else {
                 if (this.recoverValue != null) {
                     properties["recoverValue"] = this.recoverValue;
+                }
+            }
+            if (this.ignoreBuffString != null) {
+                properties["ignoreBuff"] = this.ignoreBuffString;
+            } else {
+                if (this.ignoreBuff != null) {
+                    properties["ignoreBuff"] = this.ignoreBuff;
                 }
             }
             if (this.timeOffsetToken != null) {
@@ -105,6 +118,14 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
                             _ => 0
                         };
                     })(),
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -119,6 +140,10 @@ namespace Gs2Cdk.Gs2Stamina.StampSheet
                     properties["namespaceName"].ToString(),
                     properties["staminaName"].ToString(),
                     properties["recoverValue"].ToString(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff.ToString() : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken.ToString() : null;

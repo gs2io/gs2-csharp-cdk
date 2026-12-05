@@ -27,6 +27,7 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
         private string userId;
         private string propertyId;
         private string[] nodeModelNames;
+        private AcquireAction[] revertAcquireActions;
         private string timeOffsetToken;
 
 
@@ -34,6 +35,7 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
             string namespaceName,
             string propertyId,
             string[] nodeModelNames,
+            AcquireAction[] revertAcquireActions = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -41,6 +43,7 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
             this.namespaceName = namespaceName;
             this.propertyId = propertyId;
             this.nodeModelNames = nodeModelNames;
+            this.revertAcquireActions = revertAcquireActions;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -60,6 +63,10 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
             }
             if (this.nodeModelNames != null) {
                 properties["nodeModelNames"] = this.nodeModelNames;
+            }
+            if (this.revertAcquireActions != null) {
+                properties["revertAcquireActions"] = this.revertAcquireActions.Select(v => v?.Properties(
+                        )).ToList();
             }
             if (this.timeOffsetToken != null) {
                 properties["timeOffsetToken"] = this.timeOffsetToken;
@@ -83,6 +90,17 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
                             _ => null
                         };
                     })(),
+                    new Func<AcquireAction[]>(() =>
+                    {
+                        return properties.TryGetValue("revertAcquireActions", out var revertAcquireActions) ? revertAcquireActions switch {
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            Dictionary<string, object> v => new []{ AcquireAction.FromProperties(v) },
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            object[] v => v.Select(v2 => v2 as AcquireAction).ToArray(),
+                            { } v => new []{ v as AcquireAction },
+                            _ => null
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -105,6 +123,17 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
                             { } v => new []{ v.ToString() },
                             _ => null
                         };
+                    })(),
+                    new Func<AcquireAction[]>(() =>
+                    {
+                        return properties.TryGetValue("revertAcquireActions", out var revertAcquireActions) ? revertAcquireActions switch {
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            Dictionary<string, object> v => new []{ AcquireAction.FromProperties(v) },
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            object[] v => v.Select(v2 => v2 as AcquireAction).ToArray(),
+                            { } v => new []{ v as AcquireAction },
+                            _ => null
+                        } : null;
                     })(),
                     new Func<string>(() =>
                     {

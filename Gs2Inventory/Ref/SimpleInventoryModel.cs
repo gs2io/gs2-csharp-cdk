@@ -48,12 +48,14 @@ namespace Gs2Cdk.Gs2Inventory.Ref
 
         public AcquireSimpleItemsByUserId AcquireSimpleItems(
             AcquireCount[] acquireCounts,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireSimpleItemsByUserId(
                 this.namespaceName,
                 this.inventoryName,
                 acquireCounts,
+                ignoreBuff,
                 userId
             ));
         }
@@ -72,12 +74,14 @@ namespace Gs2Cdk.Gs2Inventory.Ref
 
         public ConsumeSimpleItemsByUserId ConsumeSimpleItems(
             ConsumeCount[] consumeCounts,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeSimpleItemsByUserId(
                 this.namespaceName,
                 this.inventoryName,
                 consumeCounts,
+                ignoreBuff,
                 userId
             ));
         }

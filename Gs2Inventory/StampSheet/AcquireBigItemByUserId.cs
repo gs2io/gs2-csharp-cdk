@@ -28,6 +28,8 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
         private string userId;
         private string itemName;
         private string acquireCount;
+        private bool? ignoreBuff;
+        private string ignoreBuffString;
         private string timeOffsetToken;
 
 
@@ -36,6 +38,7 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
             string inventoryName,
             string itemName,
             string acquireCount,
+            bool? ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -44,6 +47,27 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
             this.inventoryName = inventoryName;
             this.itemName = itemName;
             this.acquireCount = acquireCount;
+            this.ignoreBuff = ignoreBuff;
+            this.timeOffsetToken = timeOffsetToken;
+            this.userId = userId;
+        }
+
+
+        public AcquireBigItemByUserId(
+            string namespaceName,
+            string inventoryName,
+            string itemName,
+            string acquireCount,
+            string ignoreBuff = null,
+            string timeOffsetToken = null,
+            string userId = "#{userId}"
+        ){
+
+            this.namespaceName = namespaceName;
+            this.inventoryName = inventoryName;
+            this.itemName = itemName;
+            this.acquireCount = acquireCount;
+            this.ignoreBuffString = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -67,6 +91,13 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
             if (this.acquireCount != null) {
                 properties["acquireCount"] = this.acquireCount;
             }
+            if (this.ignoreBuffString != null) {
+                properties["ignoreBuff"] = this.ignoreBuffString;
+            } else {
+                if (this.ignoreBuff != null) {
+                    properties["ignoreBuff"] = this.ignoreBuff;
+                }
+            }
             if (this.timeOffsetToken != null) {
                 properties["timeOffsetToken"] = this.timeOffsetToken;
             }
@@ -81,6 +112,14 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
                     (string)properties["inventoryName"],
                     (string)properties["itemName"],
                     (string)properties["acquireCount"],
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -96,6 +135,10 @@ namespace Gs2Cdk.Gs2Inventory.StampSheet
                     properties["inventoryName"].ToString(),
                     properties["itemName"].ToString(),
                     properties["acquireCount"].ToString(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff.ToString() : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken.ToString() : null;

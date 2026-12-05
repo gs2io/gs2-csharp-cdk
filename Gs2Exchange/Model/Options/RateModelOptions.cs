@@ -29,5 +29,7 @@ namespace Gs2Cdk.Gs2Exchange.Model.Options
         public int? lockTime;
         public string lockTimeString;
         public AcquireAction[] acquireActions;
+        public RateModelCancelMode? cancelMode;
+        public AcquireAction[] cancelAcquireActions;
     }
 }

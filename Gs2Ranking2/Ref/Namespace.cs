@@ -60,6 +60,34 @@ namespace Gs2Cdk.Gs2Ranking2.Ref
             ));
         }
 
+        public DeleteGlobalRankingReceivedRewardByUserId DeleteGlobalRankingReceivedReward(
+            string rankingName,
+            long season,
+            string userId = "#{userId}"
+        ){
+            return (new DeleteGlobalRankingReceivedRewardByUserId(
+                this.namespaceName,
+                rankingName,
+                season,
+                userId
+            ));
+        }
+
+        public DeleteClusterRankingReceivedRewardByUserId DeleteClusterRankingReceivedReward(
+            string rankingName,
+            string clusterName,
+            long season,
+            string userId = "#{userId}"
+        ){
+            return (new DeleteClusterRankingReceivedRewardByUserId(
+                this.namespaceName,
+                rankingName,
+                clusterName,
+                season,
+                userId
+            ));
+        }
+
         public CreateGlobalRankingReceivedRewardByUserId CreateGlobalRankingReceivedReward(
             string rankingName,
             long? season = null,

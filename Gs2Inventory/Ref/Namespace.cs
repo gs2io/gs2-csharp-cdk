@@ -93,6 +93,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             long? expiresAt = null,
             bool? createNewItemSet = null,
             string itemSetName = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireItemSetByUserId(
@@ -103,6 +104,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 expiresAt,
                 createNewItemSet,
                 itemSetName,
+                ignoreBuff,
                 userId
             ));
         }
@@ -161,12 +163,14 @@ namespace Gs2Cdk.Gs2Inventory.Ref
         public AcquireSimpleItemsByUserId AcquireSimpleItems(
             string inventoryName,
             AcquireCount[] acquireCounts,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireSimpleItemsByUserId(
                 this.namespaceName,
                 inventoryName,
                 acquireCounts,
+                ignoreBuff,
                 userId
             ));
         }
@@ -188,6 +192,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             string inventoryName,
             string itemName,
             string acquireCount,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AcquireBigItemByUserId(
@@ -195,6 +200,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 inventoryName,
                 itemName,
                 acquireCount,
+                ignoreBuff,
                 userId
             ));
         }
@@ -219,6 +225,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             string itemName,
             long consumeCount,
             string itemSetName = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeItemSetByUserId(
@@ -227,6 +234,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 itemName,
                 consumeCount,
                 itemSetName,
+                ignoreBuff,
                 userId
             ));
         }
@@ -234,12 +242,14 @@ namespace Gs2Cdk.Gs2Inventory.Ref
         public ConsumeSimpleItemsByUserId ConsumeSimpleItems(
             string inventoryName,
             ConsumeCount[] consumeCounts,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeSimpleItemsByUserId(
                 this.namespaceName,
                 inventoryName,
                 consumeCounts,
+                ignoreBuff,
                 userId
             ));
         }
@@ -248,6 +258,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
             string inventoryName,
             string itemName,
             string consumeCount,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeBigItemByUserId(
@@ -255,6 +266,7 @@ namespace Gs2Cdk.Gs2Inventory.Ref
                 inventoryName,
                 itemName,
                 consumeCount,
+                ignoreBuff,
                 userId
             ));
         }

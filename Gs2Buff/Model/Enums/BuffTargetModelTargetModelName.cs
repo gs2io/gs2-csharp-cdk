@@ -22,6 +22,7 @@ namespace Gs2Cdk.Gs2Buff.Model.Enums
         Gs2ExchangeIncrementalRateModel,
         Gs2ExchangeRateModel,
         Gs2ExperienceExperienceModel,
+        Gs2ExperienceLevelSync,
         Gs2ExperienceStatus,
         Gs2FormationMold,
         Gs2IdleCategoryModel,
@@ -57,6 +58,8 @@ namespace Gs2Cdk.Gs2Buff.Model.Enums
                     return "Gs2Exchange:RateModel";
                 case BuffTargetModelTargetModelName.Gs2ExperienceExperienceModel:
                     return "Gs2Experience:ExperienceModel";
+                case BuffTargetModelTargetModelName.Gs2ExperienceLevelSync:
+                    return "Gs2Experience:LevelSync";
                 case BuffTargetModelTargetModelName.Gs2ExperienceStatus:
                     return "Gs2Experience:Status";
                 case BuffTargetModelTargetModelName.Gs2FormationMold:
@@ -115,6 +118,8 @@ namespace Gs2Cdk.Gs2Buff.Model.Enums
                     return BuffTargetModelTargetModelName.Gs2ExchangeRateModel;
                 case "Gs2Experience:ExperienceModel":
                     return BuffTargetModelTargetModelName.Gs2ExperienceExperienceModel;
+                case "Gs2Experience:LevelSync":
+                    return BuffTargetModelTargetModelName.Gs2ExperienceLevelSync;
                 case "Gs2Experience:Status":
                     return BuffTargetModelTargetModelName.Gs2ExperienceStatus;
                 case "Gs2Formation:Mold":

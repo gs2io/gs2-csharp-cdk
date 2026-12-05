@@ -47,6 +47,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
             string propertyId,
             long? experienceValue = null,
             bool? truncateExperienceWhenRankUp = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new AddExperienceByUserId(
@@ -55,6 +56,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
                 propertyId,
                 experienceValue,
                 truncateExperienceWhenRankUp,
+                ignoreBuff,
                 userId
             ));
         }
@@ -155,6 +157,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
             string experienceName,
             string propertyId,
             long? experienceValue = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new SubExperienceByUserId(
@@ -162,6 +165,7 @@ namespace Gs2Cdk.Gs2Experience.Ref
                 experienceName,
                 propertyId,
                 experienceValue,
+                ignoreBuff,
                 userId
             ));
         }

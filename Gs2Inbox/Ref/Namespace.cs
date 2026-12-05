@@ -58,6 +58,17 @@ namespace Gs2Cdk.Gs2Inbox.Ref
             ));
         }
 
+        public CloseMessageByUserId CloseMessage(
+            string messageName = null,
+            string userId = "#{userId}"
+        ){
+            return (new CloseMessageByUserId(
+                this.namespaceName,
+                messageName,
+                userId
+            ));
+        }
+
         public OpenMessageByUserId OpenMessage(
             string messageName = null,
             string userId = "#{userId}"

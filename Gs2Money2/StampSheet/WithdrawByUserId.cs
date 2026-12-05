@@ -31,6 +31,8 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
         private string withdrawCountString;
         private bool? paidOnly;
         private string paidOnlyString;
+        private bool? ignoreBuff;
+        private string ignoreBuffString;
         private string timeOffsetToken;
 
 
@@ -39,6 +41,7 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
             int slot,
             int withdrawCount,
             bool? paidOnly = null,
+            bool? ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -47,6 +50,7 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
             this.slot = slot;
             this.withdrawCount = withdrawCount;
             this.paidOnly = paidOnly;
+            this.ignoreBuff = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -57,6 +61,7 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
             string slot,
             string withdrawCount,
             string paidOnly = null,
+            string ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -65,6 +70,7 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
             this.slotString = slot;
             this.withdrawCountString = withdrawCount;
             this.paidOnlyString = paidOnly;
+            this.ignoreBuffString = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -98,6 +104,13 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
             } else {
                 if (this.paidOnly != null) {
                     properties["paidOnly"] = this.paidOnly;
+                }
+            }
+            if (this.ignoreBuffString != null) {
+                properties["ignoreBuff"] = this.ignoreBuffString;
+            } else {
+                if (this.ignoreBuff != null) {
+                    properties["ignoreBuff"] = this.ignoreBuff;
                 }
             }
             if (this.timeOffsetToken != null) {
@@ -141,6 +154,14 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
                             _ => false
                         } : null;
                     })(),
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -158,6 +179,10 @@ namespace Gs2Cdk.Gs2Money2.StampSheet
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("paidOnly", out var paidOnly) ? paidOnly.ToString() : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff.ToString() : null;
                     })(),
                     new Func<string>(() =>
                     {

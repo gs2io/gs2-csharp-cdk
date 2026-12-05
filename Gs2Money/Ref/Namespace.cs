@@ -36,6 +36,7 @@ namespace Gs2Cdk.Gs2Money.Ref
             int slot,
             float price,
             int count,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new DepositByUserId(
@@ -43,6 +44,7 @@ namespace Gs2Cdk.Gs2Money.Ref
                 slot,
                 price,
                 count,
+                ignoreBuff,
                 userId
             ));
         }
@@ -62,6 +64,7 @@ namespace Gs2Cdk.Gs2Money.Ref
             int slot,
             int count,
             bool? paidOnly = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new WithdrawByUserId(
@@ -69,6 +72,7 @@ namespace Gs2Cdk.Gs2Money.Ref
                 slot,
                 count,
                 paidOnly,
+                ignoreBuff,
                 userId
             ));
         }

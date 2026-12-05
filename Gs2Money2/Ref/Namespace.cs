@@ -46,12 +46,14 @@ namespace Gs2Cdk.Gs2Money2.Ref
         public DepositByUserId Deposit(
             int slot,
             DepositTransaction[] depositTransactions,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new DepositByUserId(
                 this.namespaceName,
                 slot,
                 depositTransactions,
+                ignoreBuff,
                 userId
             ));
         }
@@ -60,6 +62,7 @@ namespace Gs2Cdk.Gs2Money2.Ref
             int slot,
             int withdrawCount,
             bool? paidOnly = null,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new WithdrawByUserId(
@@ -67,6 +70,7 @@ namespace Gs2Cdk.Gs2Money2.Ref
                 slot,
                 withdrawCount,
                 paidOnly,
+                ignoreBuff,
                 userId
             ));
         }

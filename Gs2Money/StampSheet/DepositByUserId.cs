@@ -31,6 +31,8 @@ namespace Gs2Cdk.Gs2Money.StampSheet
         private string priceString;
         private int count;
         private string countString;
+        private bool? ignoreBuff;
+        private string ignoreBuffString;
         private string timeOffsetToken;
 
 
@@ -39,6 +41,7 @@ namespace Gs2Cdk.Gs2Money.StampSheet
             int slot,
             float price,
             int count,
+            bool? ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -47,6 +50,7 @@ namespace Gs2Cdk.Gs2Money.StampSheet
             this.slot = slot;
             this.price = price;
             this.count = count;
+            this.ignoreBuff = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -57,6 +61,7 @@ namespace Gs2Cdk.Gs2Money.StampSheet
             string slot,
             string price,
             string count,
+            string ignoreBuff = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -65,6 +70,7 @@ namespace Gs2Cdk.Gs2Money.StampSheet
             this.slotString = slot;
             this.priceString = price;
             this.countString = count;
+            this.ignoreBuffString = ignoreBuff;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -98,6 +104,13 @@ namespace Gs2Cdk.Gs2Money.StampSheet
             } else {
                 if (this.count != null) {
                     properties["count"] = this.count;
+                }
+            }
+            if (this.ignoreBuffString != null) {
+                properties["ignoreBuff"] = this.ignoreBuffString;
+            } else {
+                if (this.ignoreBuff != null) {
+                    properties["ignoreBuff"] = this.ignoreBuff;
                 }
             }
             if (this.timeOffsetToken != null) {
@@ -144,6 +157,14 @@ namespace Gs2Cdk.Gs2Money.StampSheet
                             _ => 0
                         };
                     })(),
+                    new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => false
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -159,6 +180,10 @@ namespace Gs2Cdk.Gs2Money.StampSheet
                     properties["slot"].ToString(),
                     properties["price"].ToString(),
                     properties["count"].ToString(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("ignoreBuff", out var ignoreBuff) ? ignoreBuff.ToString() : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken.ToString() : null;

@@ -45,12 +45,14 @@ namespace Gs2Cdk.Gs2Stamina.Ref
         public RecoverStaminaByUserId RecoverStamina(
             string staminaName,
             int recoverValue,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new RecoverStaminaByUserId(
                 this.namespaceName,
                 staminaName,
                 recoverValue,
+                ignoreBuff,
                 userId
             ));
         }
@@ -123,12 +125,14 @@ namespace Gs2Cdk.Gs2Stamina.Ref
         public ConsumeStaminaByUserId ConsumeStamina(
             string staminaName,
             int consumeValue,
+            bool? ignoreBuff = null,
             string userId = "#{userId}"
         ){
             return (new ConsumeStaminaByUserId(
                 this.namespaceName,
                 staminaName,
                 consumeValue,
+                ignoreBuff,
                 userId
             ));
         }

@@ -38,6 +38,8 @@ namespace Gs2Cdk.Gs2Schedule.Ref
             TriggerByUserIdTriggerStrategy triggerStrategy,
             int? ttl = null,
             string eventId = null,
+            long? triggeredAt = null,
+            long? expiresAt = null,
             string userId = "#{userId}"
         ){
             return (new TriggerByUserId(
@@ -46,6 +48,8 @@ namespace Gs2Cdk.Gs2Schedule.Ref
                 triggerStrategy,
                 ttl,
                 eventId,
+                triggeredAt,
+                expiresAt,
                 userId
             ));
         }

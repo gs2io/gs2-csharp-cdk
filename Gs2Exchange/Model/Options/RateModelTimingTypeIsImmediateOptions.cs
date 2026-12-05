@@ -27,5 +27,6 @@ namespace Gs2Cdk.Gs2Exchange.Model.Options
         public VerifyAction[] verifyActions;
         public ConsumeAction[] consumeActions;
         public AcquireAction[] acquireActions;
+        public AcquireAction[] cancelAcquireActions;
     }
 }

@@ -31,6 +31,10 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
         private int? ttl;
         private string ttlString;
         private string eventId;
+        private long? triggeredAt;
+        private string triggeredAtString;
+        private long? expiresAt;
+        private string expiresAtString;
         private string timeOffsetToken;
 
 
@@ -40,6 +44,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
             TriggerByUserIdTriggerStrategy triggerStrategy,
             int? ttl = null,
             string eventId = null,
+            long? triggeredAt = null,
+            long? expiresAt = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -49,6 +55,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
             this.triggerStrategy = triggerStrategy;
             this.ttl = ttl;
             this.eventId = eventId;
+            this.triggeredAt = triggeredAt;
+            this.expiresAt = expiresAt;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -60,6 +68,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
             TriggerByUserIdTriggerStrategy triggerStrategy,
             string ttl = null,
             string eventId = null,
+            string triggeredAt = null,
+            string expiresAt = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -69,6 +79,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
             this.triggerStrategy = triggerStrategy;
             this.ttlString = ttl;
             this.eventId = eventId;
+            this.triggeredAtString = triggeredAt;
+            this.expiresAtString = expiresAt;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -99,6 +111,20 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
             }
             if (this.eventId != null) {
                 properties["eventId"] = this.eventId;
+            }
+            if (this.triggeredAtString != null) {
+                properties["triggeredAt"] = this.triggeredAtString;
+            } else {
+                if (this.triggeredAt != null) {
+                    properties["triggeredAt"] = this.triggeredAt;
+                }
+            }
+            if (this.expiresAtString != null) {
+                properties["expiresAt"] = this.expiresAtString;
+            } else {
+                if (this.expiresAt != null) {
+                    properties["expiresAt"] = this.expiresAt;
+                }
             }
             if (this.timeOffsetToken != null) {
                 properties["timeOffsetToken"] = this.timeOffsetToken;
@@ -135,6 +161,28 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
                     {
                         return properties.TryGetValue("eventId", out var eventId) ? eventId as string : null;
                     })(),
+                    new Func<long?>(() =>
+                    {
+                        return properties.TryGetValue("triggeredAt", out var triggeredAt) ? triggeredAt switch {
+                            long v => (long)v,
+                            int v => (long)v,
+                            float v => (long)v,
+                            double v => (long)v,
+                            string v => long.Parse(v),
+                            _ => 0
+                        } : null;
+                    })(),
+                    new Func<long?>(() =>
+                    {
+                        return properties.TryGetValue("expiresAt", out var expiresAt) ? expiresAt switch {
+                            long v => (long)v,
+                            int v => (long)v,
+                            float v => (long)v,
+                            double v => (long)v,
+                            string v => long.Parse(v),
+                            _ => 0
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -163,6 +211,14 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("eventId", out var eventId) ? eventId.ToString() : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("triggeredAt", out var triggeredAt) ? triggeredAt.ToString() : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("expiresAt", out var expiresAt) ? expiresAt.ToString() : null;
                     })(),
                     new Func<string>(() =>
                     {

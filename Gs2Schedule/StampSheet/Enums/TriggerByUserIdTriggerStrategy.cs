@@ -24,7 +24,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet.Enums
         Drop,
         RepeatCycleEnd,
         RepeatCycleNextStart,
-        AbsoluteEnd
+        AbsoluteEnd,
+        AbsoluteTime
     }
 
     public static class TriggerByUserIdTriggerStrategyExt
@@ -43,6 +44,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet.Enums
                     return "repeatCycleNextStart";
                 case TriggerByUserIdTriggerStrategy.AbsoluteEnd:
                     return "absoluteEnd";
+                case TriggerByUserIdTriggerStrategy.AbsoluteTime:
+                    return "absoluteTime";
             }
             return "unknown";
         }
@@ -61,6 +64,8 @@ namespace Gs2Cdk.Gs2Schedule.StampSheet.Enums
                     return TriggerByUserIdTriggerStrategy.RepeatCycleNextStart;
                 case "absoluteEnd":
                     return TriggerByUserIdTriggerStrategy.AbsoluteEnd;
+                case "absoluteTime":
+                    return TriggerByUserIdTriggerStrategy.AbsoluteTime;
             }
             return TriggerByUserIdTriggerStrategy.Renew;
         }

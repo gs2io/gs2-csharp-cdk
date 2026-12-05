@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
         private bool? force;
         private string forceString;
         private Config[] config;
+        private AcquireAction[] revertAcquireActions;
         private string timeOffsetToken;
 
 
@@ -37,6 +38,7 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             string questModelId,
             bool? force = null,
             Config[] config = null,
+            AcquireAction[] revertAcquireActions = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -45,6 +47,7 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             this.questModelId = questModelId;
             this.force = force;
             this.config = config;
+            this.revertAcquireActions = revertAcquireActions;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -55,6 +58,7 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             string questModelId,
             string force = null,
             Config[] config = null,
+            AcquireAction[] revertAcquireActions = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
@@ -63,6 +67,7 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             this.questModelId = questModelId;
             this.forceString = force;
             this.config = config;
+            this.revertAcquireActions = revertAcquireActions;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -89,6 +94,10 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             }
             if (this.config != null) {
                 properties["config"] = this.config.Select(v => v?.Properties(
+                        )).ToList();
+            }
+            if (this.revertAcquireActions != null) {
+                properties["revertAcquireActions"] = this.revertAcquireActions.Select(v => v?.Properties(
                         )).ToList();
             }
             if (this.timeOffsetToken != null) {
@@ -122,6 +131,17 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
                             _ => null
                         } : null;
                     })(),
+                    new Func<AcquireAction[]>(() =>
+                    {
+                        return properties.TryGetValue("revertAcquireActions", out var revertAcquireActions) ? revertAcquireActions switch {
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            Dictionary<string, object> v => new []{ AcquireAction.FromProperties(v) },
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            object[] v => v.Select(v2 => v2 as AcquireAction).ToArray(),
+                            { } v => new []{ v as AcquireAction },
+                            _ => null
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -147,6 +167,17 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
                             List<Dictionary<string, object>> v => v.Select(Config.FromProperties).ToArray(),
                             object[] v => v.Select(v2 => v2 as Config).ToArray(),
                             { } v => new []{ v as Config },
+                            _ => null
+                        } : null;
+                    })(),
+                    new Func<AcquireAction[]>(() =>
+                    {
+                        return properties.TryGetValue("revertAcquireActions", out var revertAcquireActions) ? revertAcquireActions switch {
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            Dictionary<string, object> v => new []{ AcquireAction.FromProperties(v) },
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            object[] v => v.Select(v2 => v2 as AcquireAction).ToArray(),
+                            { } v => new []{ v as AcquireAction },
                             _ => null
                         } : null;
                     })(),

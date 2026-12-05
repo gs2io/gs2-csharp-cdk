@@ -26,41 +26,19 @@ namespace Gs2Cdk.Gs2SkillTree.Model
     public class NodeModel {
         private string name;
         private ConsumeAction[] releaseConsumeActions;
-        private float? restrainReturnRate;
-        private string restrainReturnRateString;
         private string metadata;
         private VerifyAction[] releaseVerifyActions;
-        private AcquireAction[] returnAcquireActions;
         private string[] premiseNodeNames;
 
         public NodeModel(
             string name,
             ConsumeAction[] releaseConsumeActions,
-            float? restrainReturnRate,
             NodeModelOptions options = null
         ){
             this.name = name;
             this.releaseConsumeActions = releaseConsumeActions;
-            this.restrainReturnRate = restrainReturnRate;
             this.metadata = options?.metadata;
             this.releaseVerifyActions = options?.releaseVerifyActions;
-            this.returnAcquireActions = options?.returnAcquireActions;
-            this.premiseNodeNames = options?.premiseNodeNames;
-        }
-
-
-        public NodeModel(
-            string name,
-            ConsumeAction[] releaseConsumeActions,
-            string restrainReturnRate,
-            NodeModelOptions options = null
-        ){
-            this.name = name;
-            this.releaseConsumeActions = releaseConsumeActions;
-            this.restrainReturnRateString = restrainReturnRate;
-            this.metadata = options?.metadata;
-            this.releaseVerifyActions = options?.releaseVerifyActions;
-            this.returnAcquireActions = options?.returnAcquireActions;
             this.premiseNodeNames = options?.premiseNodeNames;
         }
 
@@ -81,13 +59,6 @@ namespace Gs2Cdk.Gs2SkillTree.Model
             if (this.releaseConsumeActions != null) {
                 properties["releaseConsumeActions"] = this.releaseConsumeActions.Select(v => v?.Properties(
                         )).ToList();
-            }
-            if (this.restrainReturnRateString != null) {
-                properties["restrainReturnRate"] = this.restrainReturnRateString;
-            } else {
-                if (this.restrainReturnRate != null) {
-                    properties["restrainReturnRate"] = this.restrainReturnRate;
-                }
             }
             if (this.premiseNodeNames != null) {
                 properties["premiseNodeNames"] = this.premiseNodeNames;
@@ -115,14 +86,6 @@ namespace Gs2Cdk.Gs2SkillTree.Model
                         _ => null
                     };
                 })() : null,
-                properties.TryGetValue("restrainReturnRate", out var restrainReturnRate) ? new Func<float?>(() =>
-                {
-                    return restrainReturnRate switch {
-                        float v => v,
-                        string v => float.Parse(v),
-                        _ => 0
-                    };
-                })() : default,
                 new NodeModelOptions {
                     metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
                     releaseVerifyActions = properties.TryGetValue("releaseVerifyActions", out var releaseVerifyActions) ? new Func<VerifyAction[]>(() =>
@@ -132,16 +95,6 @@ namespace Gs2Cdk.Gs2SkillTree.Model
                             List<VerifyAction> v => v.ToArray(),
                             Dictionary<string, object>[] v => v.Select(VerifyAction.FromProperties).ToArray(),
                             List<Dictionary<string, object>> v => v.Select(VerifyAction.FromProperties).ToArray(),
-                            _ => null
-                        };
-                    })() : null,
-                    returnAcquireActions = properties.TryGetValue("returnAcquireActions", out var returnAcquireActions) ? new Func<AcquireAction[]>(() =>
-                    {
-                        return returnAcquireActions switch {
-                            AcquireAction[] v => v,
-                            List<AcquireAction> v => v.ToArray(),
-                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
-                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
                             _ => null
                         };
                     })() : null,

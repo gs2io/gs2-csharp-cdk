@@ -46,6 +46,7 @@ namespace Gs2Cdk.Gs2Quest.Ref
             string questModelId,
             bool? force = null,
             Config[] config = null,
+            AcquireAction[] revertAcquireActions = null,
             string userId = "#{userId}"
         ){
             return (new CreateProgressByUserId(
@@ -53,6 +54,7 @@ namespace Gs2Cdk.Gs2Quest.Ref
                 questModelId,
                 force,
                 config,
+                revertAcquireActions,
                 userId
             ));
         }
