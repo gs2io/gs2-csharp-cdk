@@ -34,6 +34,7 @@ namespace Gs2Cdk.Gs2Chat.Model
         public TransactionSettingV2 transactionSettingV2;
         public bool? allowCreateRoom;
         public int? messageLifeTimeDays;
+        public bool? enableBackendPostBan;
         public ScriptSetting postMessageScript;
         public ScriptSetting createRoomScript;
         public ScriptSetting deleteRoomScript;
@@ -57,6 +58,7 @@ namespace Gs2Cdk.Gs2Chat.Model
             this.transactionSettingV2 = options?.transactionSettingV2;
             this.allowCreateRoom = options?.allowCreateRoom;
             this.messageLifeTimeDays = options?.messageLifeTimeDays;
+            this.enableBackendPostBan = options?.enableBackendPostBan;
             this.postMessageScript = options?.postMessageScript;
             this.createRoomScript = options?.createRoomScript;
             this.deleteRoomScript = options?.deleteRoomScript;
@@ -103,6 +105,9 @@ namespace Gs2Cdk.Gs2Chat.Model
             }
             if (this.messageLifeTimeDays != null) {
                 properties["MessageLifeTimeDays"] = this.messageLifeTimeDays;
+            }
+            if (this.enableBackendPostBan != null) {
+                properties["EnableBackendPostBan"] = this.enableBackendPostBan;
             }
             if (this.postMessageScript != null) {
                 properties["PostMessageScript"] = this.postMessageScript?.Properties(

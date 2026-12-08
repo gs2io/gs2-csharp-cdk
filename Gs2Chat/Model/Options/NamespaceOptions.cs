@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2Chat.Model.Options
         public TransactionSettingV2 transactionSettingV2;
         public bool? allowCreateRoom;
         public int? messageLifeTimeDays;
+        public bool? enableBackendPostBan;
         public ScriptSetting postMessageScript;
         public ScriptSetting createRoomScript;
         public ScriptSetting deleteRoomScript;
