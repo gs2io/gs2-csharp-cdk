@@ -32,6 +32,7 @@ namespace Gs2Cdk.Gs2Friend.Model
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public bool? enableBlackListRestriction;
         public ScriptSetting followScript;
         public ScriptSetting unfollowScript;
         public ScriptSetting sendRequestScript;
@@ -61,6 +62,7 @@ namespace Gs2Cdk.Gs2Friend.Model
             this.description = options?.description;
             this.transactionSetting = options?.transactionSetting;
             this.transactionSettingV2 = options?.transactionSettingV2;
+            this.enableBlackListRestriction = options?.enableBlackListRestriction;
             this.followScript = options?.followScript;
             this.unfollowScript = options?.unfollowScript;
             this.sendRequestScript = options?.sendRequestScript;
@@ -109,6 +111,9 @@ namespace Gs2Cdk.Gs2Friend.Model
             if (this.transactionSettingV2 != null) {
                 properties["TransactionSettingV2"] = this.transactionSettingV2?.Properties(
                 );
+            }
+            if (this.enableBlackListRestriction != null) {
+                properties["EnableBlackListRestriction"] = this.enableBlackListRestriction;
             }
             if (this.followScript != null) {
                 properties["FollowScript"] = this.followScript?.Properties(

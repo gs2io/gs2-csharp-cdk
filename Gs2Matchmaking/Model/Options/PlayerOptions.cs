@@ -24,5 +24,6 @@ namespace Gs2Cdk.Gs2Matchmaking.Model.Options
     public class PlayerOptions {
         public Attribute_[] attributes;
         public string[] denyUserIds;
+        public string blackListHashes;
     }
 }

@@ -28,6 +28,7 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
         private string roleName;
         private Attribute_[] attributes;
         private string[] denyUserIds;
+        private string blackListHashes;
 
         public Player(
             string userId,
@@ -38,6 +39,7 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
             this.roleName = roleName;
             this.attributes = options?.attributes;
             this.denyUserIds = options?.denyUserIds;
+            this.blackListHashes = options?.blackListHashes;
         }
 
         public Dictionary<string, object> Properties(
@@ -56,6 +58,9 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
             }
             if (this.denyUserIds != null) {
                 properties["denyUserIds"] = this.denyUserIds;
+            }
+            if (this.blackListHashes != null) {
+                properties["blackListHashes"] = this.blackListHashes;
             }
 
             return properties;
@@ -91,7 +96,8 @@ namespace Gs2Cdk.Gs2Matchmaking.Model
                             List<string> v => v.ToArray(),
                             _ => null
                         };
-                    })() : null
+                    })() : null,
+                    blackListHashes = properties.TryGetValue("blackListHashes", out var blackListHashes) ? (string)blackListHashes : null
                 }
             );
 
