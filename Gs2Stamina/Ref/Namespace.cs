@@ -57,6 +57,19 @@ namespace Gs2Cdk.Gs2Stamina.Ref
             ));
         }
 
+        public RecoverStaminaByRateByUserId RecoverStaminaByRate(
+            string staminaName,
+            int recoverRate,
+            string userId = "#{userId}"
+        ){
+            return (new RecoverStaminaByRateByUserId(
+                this.namespaceName,
+                staminaName,
+                recoverRate,
+                userId
+            ));
+        }
+
         public RaiseMaxValueByUserId RaiseMaxValue(
             string staminaName,
             int raiseValue,
