@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model
         private Stack? stack;
         public string name;
         public string description;
+        public LockoutSetting lockoutSetting;
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
@@ -45,6 +46,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model
             this.stack = stack;
             this.name = name;
             this.description = options?.description;
+            this.lockoutSetting = options?.lockoutSetting;
             this.transactionSetting = options?.transactionSetting;
             this.transactionSettingV2 = options?.transactionSettingV2;
             this.logSetting = options?.logSetting;
@@ -73,6 +75,10 @@ namespace Gs2Cdk.Gs2SerialKey.Model
             }
             if (this.description != null) {
                 properties["Description"] = this.description;
+            }
+            if (this.lockoutSetting != null) {
+                properties["LockoutSetting"] = this.lockoutSetting?.Properties(
+                );
             }
             if (this.transactionSetting != null) {
                 properties["TransactionSetting"] = this.transactionSetting?.Properties(

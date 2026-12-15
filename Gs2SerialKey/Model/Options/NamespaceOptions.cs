@@ -24,6 +24,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model.Options
 {
     public class NamespaceOptions {
         public string description;
+        public LockoutSetting lockoutSetting;
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
