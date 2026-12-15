@@ -185,6 +185,19 @@ namespace Gs2Cdk.Gs2Experience.Ref
             ));
         }
 
+        public DeleteStatusByUserId DeleteStatus(
+            string experienceName,
+            string propertyId,
+            string userId = "#{userId}"
+        ){
+            return (new DeleteStatusByUserId(
+                this.namespaceName,
+                experienceName,
+                propertyId,
+                userId
+            ));
+        }
+
         public SubLevelSyncCapacityByUserId SubLevelSyncCapacity(
             string experienceName,
             int capacity,
