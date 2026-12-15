@@ -33,6 +33,7 @@ namespace Gs2Cdk.Gs2StateMachine.Model.Options
         public ScriptSetting passScript;
         public ScriptSetting errorScript;
         public long? lowestStateMachineVersion;
+        public bool? allowDeleteStatus;
         public LogSetting logSetting;
     }
 }
