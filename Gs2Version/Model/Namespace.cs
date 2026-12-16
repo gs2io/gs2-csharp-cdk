@@ -33,6 +33,8 @@ namespace Gs2Cdk.Gs2Version.Model
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public bool? enforceOnAllRequests;
+        public string enforcementExemptSecurityPolicyId;
         public ScriptSetting acceptVersionScript;
         public string checkVersionTriggerScriptId;
         public LogSetting logSetting;
@@ -52,6 +54,8 @@ namespace Gs2Cdk.Gs2Version.Model
             this.description = options?.description;
             this.transactionSetting = options?.transactionSetting;
             this.transactionSettingV2 = options?.transactionSettingV2;
+            this.enforceOnAllRequests = options?.enforceOnAllRequests;
+            this.enforcementExemptSecurityPolicyId = options?.enforcementExemptSecurityPolicyId;
             this.acceptVersionScript = options?.acceptVersionScript;
             this.checkVersionTriggerScriptId = options?.checkVersionTriggerScriptId;
             this.logSetting = options?.logSetting;
@@ -91,6 +95,12 @@ namespace Gs2Cdk.Gs2Version.Model
             }
             if (this.assumeUserId != null) {
                 properties["AssumeUserId"] = this.assumeUserId;
+            }
+            if (this.enforceOnAllRequests != null) {
+                properties["EnforceOnAllRequests"] = this.enforceOnAllRequests;
+            }
+            if (this.enforcementExemptSecurityPolicyId != null) {
+                properties["EnforcementExemptSecurityPolicyId"] = this.enforcementExemptSecurityPolicyId;
             }
             if (this.acceptVersionScript != null) {
                 properties["AcceptVersionScript"] = this.acceptVersionScript?.Properties(

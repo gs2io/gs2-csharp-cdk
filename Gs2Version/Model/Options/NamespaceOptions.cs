@@ -27,6 +27,8 @@ namespace Gs2Cdk.Gs2Version.Model.Options
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public bool? enforceOnAllRequests;
+        public string enforcementExemptSecurityPolicyId;
         public ScriptSetting acceptVersionScript;
         public string checkVersionTriggerScriptId;
         public LogSetting logSetting;
