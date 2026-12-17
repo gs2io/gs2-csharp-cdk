@@ -40,6 +40,15 @@ namespace Gs2Cdk.Gs2Version.Ref
             ));
         }
 
+        public MaintenanceModelRef MaintenanceModel(
+            string maintenanceName
+        ){
+            return (new MaintenanceModelRef(
+                this.namespaceName,
+                maintenanceName
+            ));
+        }
+
         public string Grn(
         ){
             return (new Join(

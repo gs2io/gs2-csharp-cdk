@@ -25,17 +25,20 @@ namespace Gs2Cdk.Gs2Version.Model
         private string version= "2019-10-09";
         private string namespaceName;
         private VersionModel[] versionModels;
+        private MaintenanceModel[] maintenanceModels;
 
         public CurrentMasterData(
             Stack stack,
             string namespaceName,
-            VersionModel[] versionModels
+            VersionModel[] versionModels,
+            MaintenanceModel[] maintenanceModels
         ): base(
             "Version_CurrentVersionMaster_" + namespaceName
         ){
 
             this.namespaceName = namespaceName;
             this.versionModels = versionModels;
+            this.maintenanceModels = maintenanceModels;
             stack.AddResource(
                 this
             );
@@ -59,6 +62,10 @@ namespace Gs2Cdk.Gs2Version.Model
             settings["version"] = this.version;
             if (this.versionModels != null) {
                 settings["versionModels"] = this.versionModels.Select(v => v?.Properties(
+                        )).ToList();
+            }
+            if (this.maintenanceModels != null) {
+                settings["maintenanceModels"] = this.maintenanceModels.Select(v => v?.Properties(
                         )).ToList();
             }
 

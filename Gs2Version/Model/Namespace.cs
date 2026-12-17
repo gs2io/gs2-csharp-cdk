@@ -134,12 +134,14 @@ namespace Gs2Cdk.Gs2Version.Model
         }
 
         public Namespace MasterData(
-            VersionModel[] versionModels
+            VersionModel[] versionModels,
+            MaintenanceModel[] maintenanceModels
         ){
             (new CurrentMasterData(
                 this.stack,
                 this.name,
-                versionModels
+                versionModels,
+                maintenanceModels
             )).AddDependsOn(
                 this
             );
@@ -159,6 +161,16 @@ namespace Gs2Cdk.Gs2Version.Model
                         List<VersionModel> v => v.ToArray(),
                         Dictionary<string, object>[] v => v.Select(VersionModel.FromProperties).ToArray(),
                         List<Dictionary<string, object>> v => v.Select(VersionModel.FromProperties).ToArray(),
+                        _ => null,
+                    };
+                })(),
+                new Func<MaintenanceModel[]>(() =>
+                {
+                    return properties["maintenanceModels"] switch {
+                        MaintenanceModel[] v => v,
+                        List<MaintenanceModel> v => v.ToArray(),
+                        Dictionary<string, object>[] v => v.Select(MaintenanceModel.FromProperties).ToArray(),
+                        List<Dictionary<string, object>> v => v.Select(MaintenanceModel.FromProperties).ToArray(),
                         _ => null,
                     };
                 })()
