@@ -45,6 +45,17 @@ namespace Gs2Cdk.Gs2StateMachine.Ref
             ));
         }
 
+        public DeleteStatusByUserId DeleteStatus(
+            string statusName,
+            string userId = "#{userId}"
+        ){
+            return (new DeleteStatusByUserId(
+                this.namespaceName,
+                statusName,
+                userId
+            ));
+        }
+
         public string Grn(
         ){
             return (new Join(

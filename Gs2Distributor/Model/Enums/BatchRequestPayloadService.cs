@@ -35,6 +35,7 @@ namespace Gs2Cdk.Gs2Distributor.Model.Enums
         Formation,
         Friend,
         Gateway,
+        GlobalCounter,
         Grade,
         Guard,
         Guild,
@@ -106,6 +107,8 @@ namespace Gs2Cdk.Gs2Distributor.Model.Enums
                     return "friend";
                 case BatchRequestPayloadService.Gateway:
                     return "gateway";
+                case BatchRequestPayloadService.GlobalCounter:
+                    return "globalCounter";
                 case BatchRequestPayloadService.Grade:
                     return "grade";
                 case BatchRequestPayloadService.Guard:
@@ -210,6 +213,8 @@ namespace Gs2Cdk.Gs2Distributor.Model.Enums
                     return BatchRequestPayloadService.Friend;
                 case "gateway":
                     return BatchRequestPayloadService.Gateway;
+                case "globalCounter":
+                    return BatchRequestPayloadService.GlobalCounter;
                 case "grade":
                     return BatchRequestPayloadService.Grade;
                 case "guard":
