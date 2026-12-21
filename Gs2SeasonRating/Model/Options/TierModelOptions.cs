@@ -23,5 +23,6 @@ namespace Gs2Cdk.Gs2SeasonRating.Model.Options
 {
     public class TierModelOptions {
         public string metadata;
+        public AcquireAction[] rewardAcquireActions;
     }
 }

@@ -19,6 +19,7 @@ using System.Linq;
 using Gs2Cdk.Core.Func;
 using Gs2Cdk.Core.Model;
 using Gs2Cdk.Gs2SeasonRating.Model;
+using Gs2Cdk.Gs2SeasonRating.StampSheet;
 
 namespace Gs2Cdk.Gs2SeasonRating.Ref
 {
@@ -37,6 +38,17 @@ namespace Gs2Cdk.Gs2SeasonRating.Ref
             return (new SeasonModelRef(
                 this.namespaceName,
                 seasonName
+            ));
+        }
+
+        public MarkSeasonRewardReceivedByUserId MarkSeasonRewardReceived(
+            string seasonName,
+            string userId = "#{userId}"
+        ){
+            return (new MarkSeasonRewardReceivedByUserId(
+                this.namespaceName,
+                seasonName,
+                userId
             ));
         }
 

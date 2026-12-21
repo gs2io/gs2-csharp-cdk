@@ -33,6 +33,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
         private int maximumChangePoint;
         private string maximumChangePointString;
         private string metadata;
+        private AcquireAction[] rewardAcquireActions;
 
         public TierModel(
             int raiseRankBonus,
@@ -46,6 +47,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
             this.minimumChangePoint = minimumChangePoint;
             this.maximumChangePoint = maximumChangePoint;
             this.metadata = options?.metadata;
+            this.rewardAcquireActions = options?.rewardAcquireActions;
         }
 
 
@@ -61,6 +63,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
             this.minimumChangePointString = minimumChangePoint;
             this.maximumChangePointString = maximumChangePoint;
             this.metadata = options?.metadata;
+            this.rewardAcquireActions = options?.rewardAcquireActions;
         }
 
         public Dictionary<string, object> Properties(
@@ -97,6 +100,10 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
                 if (this.maximumChangePoint != null) {
                     properties["maximumChangePoint"] = this.maximumChangePoint;
                 }
+            }
+            if (this.rewardAcquireActions != null) {
+                properties["rewardAcquireActions"] = this.rewardAcquireActions.Select(v => v?.Properties(
+                        )).ToList();
             }
 
             return properties;
@@ -139,7 +146,17 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
                     };
                 })() : default,
                 new TierModelOptions {
-                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null
+                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
+                    rewardAcquireActions = properties.TryGetValue("rewardAcquireActions", out var rewardAcquireActions) ? new Func<AcquireAction[]>(() =>
+                    {
+                        return rewardAcquireActions switch {
+                            AcquireAction[] v => v,
+                            List<AcquireAction> v => v.ToArray(),
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            _ => null
+                        };
+                    })() : null
                 }
             );
 
