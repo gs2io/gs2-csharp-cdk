@@ -64,6 +64,17 @@ namespace Gs2Cdk.Gs2SerialKey.Ref
             ));
         }
 
+        public AcquireCampaignRewardByUserId AcquireCampaignReward(
+            string code,
+            string userId = "#{userId}"
+        ){
+            return (new AcquireCampaignRewardByUserId(
+                this.namespaceName,
+                code,
+                userId
+            ));
+        }
+
         public UseByUserId Use(
             string code,
             string userId = "#{userId}"

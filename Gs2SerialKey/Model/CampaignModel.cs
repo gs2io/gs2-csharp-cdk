@@ -28,6 +28,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model
         private bool? enableCampaignCode;
         private string enableCampaignCodeString;
         private string metadata;
+        private AcquireAction[] acquireActions;
 
         public CampaignModel(
             string name,
@@ -37,6 +38,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model
             this.name = name;
             this.enableCampaignCode = enableCampaignCode;
             this.metadata = options?.metadata;
+            this.acquireActions = options?.acquireActions;
         }
 
 
@@ -48,6 +50,7 @@ namespace Gs2Cdk.Gs2SerialKey.Model
             this.name = name;
             this.enableCampaignCodeString = enableCampaignCode;
             this.metadata = options?.metadata;
+            this.acquireActions = options?.acquireActions;
         }
 
         public Dictionary<string, object> Properties(
@@ -66,6 +69,10 @@ namespace Gs2Cdk.Gs2SerialKey.Model
                 if (this.enableCampaignCode != null) {
                     properties["enableCampaignCode"] = this.enableCampaignCode;
                 }
+            }
+            if (this.acquireActions != null) {
+                properties["acquireActions"] = this.acquireActions.Select(v => v?.Properties(
+                        )).ToList();
             }
 
             return properties;
@@ -88,7 +95,17 @@ namespace Gs2Cdk.Gs2SerialKey.Model
                     };
                 })() : default,
                 new CampaignModelOptions {
-                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null
+                    metadata = properties.TryGetValue("metadata", out var metadata) ? (string)metadata : null,
+                    acquireActions = properties.TryGetValue("acquireActions", out var acquireActions) ? new Func<AcquireAction[]>(() =>
+                    {
+                        return acquireActions switch {
+                            AcquireAction[] v => v,
+                            List<AcquireAction> v => v.ToArray(),
+                            Dictionary<string, object>[] v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            List<Dictionary<string, object>> v => v.Select(AcquireAction.FromProperties).ToArray(),
+                            _ => null
+                        };
+                    })() : null
                 }
             );
 

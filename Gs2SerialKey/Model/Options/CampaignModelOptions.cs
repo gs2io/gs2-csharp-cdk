@@ -23,5 +23,6 @@ namespace Gs2Cdk.Gs2SerialKey.Model.Options
 {
     public class CampaignModelOptions {
         public string metadata;
+        public AcquireAction[] acquireActions;
     }
 }
