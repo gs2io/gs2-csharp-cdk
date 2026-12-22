@@ -32,6 +32,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public NotificationSetting changeRatingNotification;
         public LogSetting logSetting;
 
         public Namespace(
@@ -47,6 +48,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
             this.description = options?.description;
             this.transactionSetting = options?.transactionSetting;
             this.transactionSettingV2 = options?.transactionSettingV2;
+            this.changeRatingNotification = options?.changeRatingNotification;
             this.logSetting = options?.logSetting;
             stack.AddResource(
                 this
@@ -80,6 +82,10 @@ namespace Gs2Cdk.Gs2SeasonRating.Model
             }
             if (this.transactionSettingV2 != null) {
                 properties["TransactionSettingV2"] = this.transactionSettingV2?.Properties(
+                );
+            }
+            if (this.changeRatingNotification != null) {
+                properties["ChangeRatingNotification"] = this.changeRatingNotification?.Properties(
                 );
             }
             if (this.logSetting != null) {

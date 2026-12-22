@@ -27,6 +27,7 @@ namespace Gs2Cdk.Gs2SeasonRating.Model.Options
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public NotificationSetting changeRatingNotification;
         public LogSetting logSetting;
     }
 }
