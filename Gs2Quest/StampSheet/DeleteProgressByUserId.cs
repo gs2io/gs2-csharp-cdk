@@ -25,16 +25,19 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
     public class DeleteProgressByUserId : ConsumeAction {
         private string namespaceName;
         private string userId;
+        private string transactionId;
         private string timeOffsetToken;
 
 
         public DeleteProgressByUserId(
             string namespaceName,
+            string transactionId = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
 
             this.namespaceName = namespaceName;
+            this.transactionId = transactionId;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -49,6 +52,9 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             if (this.userId != null) {
                 properties["userId"] = this.userId;
             }
+            if (this.transactionId != null) {
+                properties["transactionId"] = this.transactionId;
+            }
             if (this.timeOffsetToken != null) {
                 properties["timeOffsetToken"] = this.timeOffsetToken;
             }
@@ -62,6 +68,10 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
                     (string)properties["namespaceName"],
                     new Func<string>(() =>
                     {
+                        return properties.TryGetValue("transactionId", out var transactionId) ? transactionId as string : null;
+                    })(),
+                    new Func<string>(() =>
+                    {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
                     })(),
                     new Func<string>(() =>
@@ -72,6 +82,10 @@ namespace Gs2Cdk.Gs2Quest.StampSheet
             } catch (Exception e) when (e is FormatException || e is OverflowException) {
                 return new DeleteProgressByUserId(
                     properties["namespaceName"].ToString(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("transactionId", out var transactionId) ? transactionId.ToString() : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken.ToString() : null;

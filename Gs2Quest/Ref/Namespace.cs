@@ -60,10 +60,12 @@ namespace Gs2Cdk.Gs2Quest.Ref
         }
 
         public DeleteProgressByUserId DeleteProgress(
+            string transactionId = null,
             string userId = "#{userId}"
         ){
             return (new DeleteProgressByUserId(
                 this.namespaceName,
+                transactionId,
                 userId
             ));
         }
