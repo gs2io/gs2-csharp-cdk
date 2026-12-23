@@ -27,6 +27,9 @@ namespace Gs2Cdk.Gs2Ranking2.Model.Options
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public ScriptSetting putGlobalRankingScoreScript;
+        public ScriptSetting putClusterRankingScoreScript;
+        public ScriptSetting putSubscribeRankingScoreScript;
         public LogSetting logSetting;
     }
 }

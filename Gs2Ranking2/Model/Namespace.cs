@@ -32,6 +32,9 @@ namespace Gs2Cdk.Gs2Ranking2.Model
         [System.Obsolete]
         public TransactionSetting transactionSetting;
         public TransactionSettingV2 transactionSettingV2;
+        public ScriptSetting putGlobalRankingScoreScript;
+        public ScriptSetting putClusterRankingScoreScript;
+        public ScriptSetting putSubscribeRankingScoreScript;
         public LogSetting logSetting;
 
         public Namespace(
@@ -47,6 +50,9 @@ namespace Gs2Cdk.Gs2Ranking2.Model
             this.description = options?.description;
             this.transactionSetting = options?.transactionSetting;
             this.transactionSettingV2 = options?.transactionSettingV2;
+            this.putGlobalRankingScoreScript = options?.putGlobalRankingScoreScript;
+            this.putClusterRankingScoreScript = options?.putClusterRankingScoreScript;
+            this.putSubscribeRankingScoreScript = options?.putSubscribeRankingScoreScript;
             this.logSetting = options?.logSetting;
             stack.AddResource(
                 this
@@ -80,6 +86,18 @@ namespace Gs2Cdk.Gs2Ranking2.Model
             }
             if (this.transactionSettingV2 != null) {
                 properties["TransactionSettingV2"] = this.transactionSettingV2?.Properties(
+                );
+            }
+            if (this.putGlobalRankingScoreScript != null) {
+                properties["PutGlobalRankingScoreScript"] = this.putGlobalRankingScoreScript?.Properties(
+                );
+            }
+            if (this.putClusterRankingScoreScript != null) {
+                properties["PutClusterRankingScoreScript"] = this.putClusterRankingScoreScript?.Properties(
+                );
+            }
+            if (this.putSubscribeRankingScoreScript != null) {
+                properties["PutSubscribeRankingScoreScript"] = this.putSubscribeRankingScoreScript?.Properties(
                 );
             }
             if (this.logSetting != null) {
