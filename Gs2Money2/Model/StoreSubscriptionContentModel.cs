@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2Money2.Model
         private string scheduleNamespaceId;
         private string triggerName;
         private StoreSubscriptionContentModelTriggerExtendMode? triggerExtendMode;
+        private StoreSubscriptionContentModelTriggerStartMode? triggerStartMode;
         private int? reallocateSpanDays;
         private string reallocateSpanDaysString;
         private string metadata;
@@ -42,6 +43,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             string scheduleNamespaceId,
             string triggerName,
             StoreSubscriptionContentModelTriggerExtendMode triggerExtendMode,
+            StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
             int? reallocateSpanDays,
             StoreSubscriptionContentModelOptions options = null
         ){
@@ -49,6 +51,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             this.scheduleNamespaceId = scheduleNamespaceId;
             this.triggerName = triggerName;
             this.triggerExtendMode = triggerExtendMode;
+            this.triggerStartMode = triggerStartMode;
             this.reallocateSpanDays = reallocateSpanDays;
             this.metadata = options?.metadata;
             this.rollupHour = options?.rollupHour;
@@ -60,6 +63,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             string name,
             string scheduleNamespaceId,
             string triggerName,
+            StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
             int? reallocateSpanDays,
             StoreSubscriptionContentModelTriggerExtendModeIsJustOptions options = null
         ){
@@ -68,6 +72,7 @@ namespace Gs2Cdk.Gs2Money2.Model
                 scheduleNamespaceId,
                 triggerName,
                 StoreSubscriptionContentModelTriggerExtendMode.Just,
+                triggerStartMode,
                 reallocateSpanDays,
                 new StoreSubscriptionContentModelOptions {
                     metadata = options?.metadata,
@@ -81,6 +86,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             string name,
             string scheduleNamespaceId,
             string triggerName,
+            StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
             int? reallocateSpanDays,
             int? rollupHour,
             StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions options = null
@@ -90,6 +96,7 @@ namespace Gs2Cdk.Gs2Money2.Model
                 scheduleNamespaceId,
                 triggerName,
                 StoreSubscriptionContentModelTriggerExtendMode.RollupHour,
+                triggerStartMode,
                 reallocateSpanDays,
                 new StoreSubscriptionContentModelOptions {
                     rollupHour = rollupHour,
@@ -106,6 +113,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             string scheduleNamespaceId,
             string triggerName,
             StoreSubscriptionContentModelTriggerExtendMode triggerExtendMode,
+            StoreSubscriptionContentModelTriggerStartMode triggerStartMode,
             string reallocateSpanDays,
             StoreSubscriptionContentModelOptions options = null
         ){
@@ -113,6 +121,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             this.scheduleNamespaceId = scheduleNamespaceId;
             this.triggerName = triggerName;
             this.triggerExtendMode = triggerExtendMode;
+            this.triggerStartMode = triggerStartMode;
             this.reallocateSpanDaysString = reallocateSpanDays;
             this.metadata = options?.metadata;
             this.rollupHour = options?.rollupHour;
@@ -147,6 +156,10 @@ namespace Gs2Cdk.Gs2Money2.Model
                 if (this.rollupHour != null) {
                     properties["rollupHour"] = this.rollupHour;
                 }
+            }
+            if (this.triggerStartMode != null) {
+                properties["triggerStartMode"] = this.triggerStartMode.Value.Str(
+                );
             }
             if (this.reallocateSpanDaysString != null) {
                 properties["reallocateSpanDays"] = this.reallocateSpanDaysString;
@@ -189,6 +202,14 @@ namespace Gs2Cdk.Gs2Money2.Model
                         StoreSubscriptionContentModelTriggerExtendMode e => e,
                         string s => StoreSubscriptionContentModelTriggerExtendModeExt.New(s),
                         _ => StoreSubscriptionContentModelTriggerExtendMode.Just
+                    };
+                })() : default,
+                properties.TryGetValue("triggerStartMode", out var triggerStartMode) ? new Func<StoreSubscriptionContentModelTriggerStartMode>(() =>
+                {
+                    return triggerStartMode switch {
+                        StoreSubscriptionContentModelTriggerStartMode e => e,
+                        string s => StoreSubscriptionContentModelTriggerStartModeExt.New(s),
+                        _ => StoreSubscriptionContentModelTriggerStartMode.Renew
                     };
                 })() : default,
                 properties.TryGetValue("reallocateSpanDays", out var reallocateSpanDays) ? new Func<int?>(() =>
