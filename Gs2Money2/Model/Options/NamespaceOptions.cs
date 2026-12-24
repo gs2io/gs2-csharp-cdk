@@ -35,6 +35,7 @@ namespace Gs2Cdk.Gs2Money2.Model.Options
         public string renewScript;
         public string unsubscribeScript;
         public ScriptSetting takeOverScript;
+        public string refundScript;
         public NotificationSetting changeSubscriptionStatusNotification;
         public LogSetting logSetting;
     }

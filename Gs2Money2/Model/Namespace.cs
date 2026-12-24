@@ -43,6 +43,7 @@ namespace Gs2Cdk.Gs2Money2.Model
         public string renewScript;
         public string unsubscribeScript;
         public ScriptSetting takeOverScript;
+        public string refundScript;
         public NotificationSetting changeSubscriptionStatusNotification;
         public LogSetting logSetting;
 
@@ -72,6 +73,7 @@ namespace Gs2Cdk.Gs2Money2.Model
             this.renewScript = options?.renewScript;
             this.unsubscribeScript = options?.unsubscribeScript;
             this.takeOverScript = options?.takeOverScript;
+            this.refundScript = options?.refundScript;
             this.changeSubscriptionStatusNotification = options?.changeSubscriptionStatusNotification;
             this.logSetting = options?.logSetting;
             stack.AddResource(
@@ -143,6 +145,9 @@ namespace Gs2Cdk.Gs2Money2.Model
             if (this.takeOverScript != null) {
                 properties["TakeOverScript"] = this.takeOverScript?.Properties(
                 );
+            }
+            if (this.refundScript != null) {
+                properties["RefundScript"] = this.refundScript;
             }
             if (this.changeSubscriptionStatusNotification != null) {
                 properties["ChangeSubscriptionStatusNotification"] = this.changeSubscriptionStatusNotification?.Properties(
