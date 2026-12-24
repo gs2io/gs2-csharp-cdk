@@ -26,18 +26,38 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
         private string namespaceName;
         private string userId;
         private string propertyId;
+        private long? expectedRevision;
+        private string expectedRevisionString;
         private string timeOffsetToken;
 
 
         public MarkResetByUserId(
             string namespaceName,
             string propertyId,
+            long? expectedRevision = null,
             string timeOffsetToken = null,
             string userId = "#{userId}"
         ){
 
             this.namespaceName = namespaceName;
             this.propertyId = propertyId;
+            this.expectedRevision = expectedRevision;
+            this.timeOffsetToken = timeOffsetToken;
+            this.userId = userId;
+        }
+
+
+        public MarkResetByUserId(
+            string namespaceName,
+            string propertyId,
+            string expectedRevision = null,
+            string timeOffsetToken = null,
+            string userId = "#{userId}"
+        ){
+
+            this.namespaceName = namespaceName;
+            this.propertyId = propertyId;
+            this.expectedRevisionString = expectedRevision;
             this.timeOffsetToken = timeOffsetToken;
             this.userId = userId;
         }
@@ -55,6 +75,13 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
             if (this.propertyId != null) {
                 properties["propertyId"] = this.propertyId;
             }
+            if (this.expectedRevisionString != null) {
+                properties["expectedRevision"] = this.expectedRevisionString;
+            } else {
+                if (this.expectedRevision != null) {
+                    properties["expectedRevision"] = this.expectedRevision;
+                }
+            }
             if (this.timeOffsetToken != null) {
                 properties["timeOffsetToken"] = this.timeOffsetToken;
             }
@@ -67,6 +94,17 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
                 return new MarkResetByUserId(
                     (string)properties["namespaceName"],
                     (string)properties["propertyId"],
+                    new Func<long?>(() =>
+                    {
+                        return properties.TryGetValue("expectedRevision", out var expectedRevision) ? expectedRevision switch {
+                            long v => (long)v,
+                            int v => (long)v,
+                            float v => (long)v,
+                            double v => (long)v,
+                            string v => long.Parse(v),
+                            _ => 0
+                        } : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken as string : null;
@@ -80,6 +118,10 @@ namespace Gs2Cdk.Gs2SkillTree.StampSheet
                 return new MarkResetByUserId(
                     properties["namespaceName"].ToString(),
                     properties["propertyId"].ToString(),
+                    new Func<string>(() =>
+                    {
+                        return properties.TryGetValue("expectedRevision", out var expectedRevision) ? expectedRevision.ToString() : null;
+                    })(),
                     new Func<string>(() =>
                     {
                         return properties.TryGetValue("timeOffsetToken", out var timeOffsetToken) ? timeOffsetToken.ToString() : null;

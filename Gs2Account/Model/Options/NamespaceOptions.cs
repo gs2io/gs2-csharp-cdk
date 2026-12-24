@@ -39,6 +39,7 @@ namespace Gs2Cdk.Gs2Account.Model.Options
         public ScriptSetting requestDeletionScript;
         public ScriptSetting cancelDeletionScript;
         public ScriptSetting executeDeletionScript;
+        public RevocationSetting revocationSetting;
         public LogSetting logSetting;
     }
 }

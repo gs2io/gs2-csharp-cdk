@@ -44,6 +44,7 @@ namespace Gs2Cdk.Gs2Account.Model
         public ScriptSetting requestDeletionScript;
         public ScriptSetting cancelDeletionScript;
         public ScriptSetting executeDeletionScript;
+        public RevocationSetting revocationSetting;
         public LogSetting logSetting;
 
         public Namespace(
@@ -71,6 +72,7 @@ namespace Gs2Cdk.Gs2Account.Model
             this.requestDeletionScript = options?.requestDeletionScript;
             this.cancelDeletionScript = options?.cancelDeletionScript;
             this.executeDeletionScript = options?.executeDeletionScript;
+            this.revocationSetting = options?.revocationSetting;
             this.logSetting = options?.logSetting;
             stack.AddResource(
                 this
@@ -150,6 +152,10 @@ namespace Gs2Cdk.Gs2Account.Model
             }
             if (this.executeDeletionScript != null) {
                 properties["ExecuteDeletionScript"] = this.executeDeletionScript?.Properties(
+                );
+            }
+            if (this.revocationSetting != null) {
+                properties["RevocationSetting"] = this.revocationSetting?.Properties(
                 );
             }
             if (this.logSetting != null) {

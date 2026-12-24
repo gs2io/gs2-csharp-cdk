@@ -22,6 +22,7 @@ using Gs2Cdk.Gs2Account.Model;
 namespace Gs2Cdk.Gs2Account.Model.Options
 {
     public class OpenIdConnectSettingOptions {
+        public string[] allowedClientIds;
         public string clientSecret;
         public string appleTeamId;
         public string appleKeyId;

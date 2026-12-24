@@ -23,5 +23,7 @@ using Gs2Cdk.Gs2Account.Model.Enums;
 namespace Gs2Cdk.Gs2Account.Model.Options
 {
     public class AccountDeletionSettingOptions {
+        public bool? allowImmediateDeletion;
+        public string allowImmediateDeletionString;
     }
 }

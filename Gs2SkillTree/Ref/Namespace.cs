@@ -59,11 +59,13 @@ namespace Gs2Cdk.Gs2SkillTree.Ref
 
         public MarkResetByUserId MarkReset(
             string propertyId,
+            long? expectedRevision = null,
             string userId = "#{userId}"
         ){
             return (new MarkResetByUserId(
                 this.namespaceName,
                 propertyId,
+                expectedRevision,
                 userId
             ));
         }

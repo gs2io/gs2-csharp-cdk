@@ -29,6 +29,8 @@ namespace Gs2Cdk.Gs2Account.Model
         private string gracePeriodMinutesString;
         private AccountDeletionSettingLoginDuringGracePeriod? loginDuringGracePeriod;
         private AccountDeletionSettingCleanUserDataScope? cleanUserDataScope;
+        private bool? allowImmediateDeletion;
+        private string allowImmediateDeletionString;
 
         public AccountDeletionSetting(
             int? gracePeriodMinutes,
@@ -39,6 +41,7 @@ namespace Gs2Cdk.Gs2Account.Model
             this.gracePeriodMinutes = gracePeriodMinutes;
             this.loginDuringGracePeriod = loginDuringGracePeriod;
             this.cleanUserDataScope = cleanUserDataScope;
+            this.allowImmediateDeletion = options?.allowImmediateDeletion;
         }
 
 
@@ -51,6 +54,8 @@ namespace Gs2Cdk.Gs2Account.Model
             this.gracePeriodMinutesString = gracePeriodMinutes;
             this.loginDuringGracePeriod = loginDuringGracePeriod;
             this.cleanUserDataScope = cleanUserDataScope;
+            this.allowImmediateDeletion = options?.allowImmediateDeletion;
+            this.allowImmediateDeletionString = options?.allowImmediateDeletionString;
         }
 
         public Dictionary<string, object> Properties(
@@ -71,6 +76,13 @@ namespace Gs2Cdk.Gs2Account.Model
             if (this.cleanUserDataScope != null) {
                 properties["cleanUserDataScope"] = this.cleanUserDataScope.Value.Str(
                 );
+            }
+            if (this.allowImmediateDeletionString != null) {
+                properties["allowImmediateDeletion"] = this.allowImmediateDeletionString;
+            } else {
+                if (this.allowImmediateDeletion != null) {
+                    properties["allowImmediateDeletion"] = this.allowImmediateDeletion;
+                }
             }
 
             return properties;
@@ -105,6 +117,14 @@ namespace Gs2Cdk.Gs2Account.Model
                     };
                 })() : default,
                 new AccountDeletionSettingOptions {
+                    allowImmediateDeletion = new Func<bool?>(() =>
+                    {
+                        return properties.TryGetValue("allowImmediateDeletion", out var allowImmediateDeletion) ? allowImmediateDeletion switch {
+                            bool v => v,
+                            string v => bool.Parse(v),
+                            _ => null
+                        } : null;
+                    })()
                 }
             );
 

@@ -26,6 +26,7 @@ namespace Gs2Cdk.Gs2Account.Model
     public class OpenIdConnectSetting {
         private string configurationPath;
         private string clientId;
+        private string[] allowedClientIds;
         private string clientSecret;
         private string appleTeamId;
         private string appleKeyId;
@@ -41,6 +42,7 @@ namespace Gs2Cdk.Gs2Account.Model
         ){
             this.configurationPath = configurationPath;
             this.clientId = clientId;
+            this.allowedClientIds = options?.allowedClientIds;
             this.clientSecret = options?.clientSecret;
             this.appleTeamId = options?.appleTeamId;
             this.appleKeyId = options?.appleKeyId;
@@ -59,6 +61,9 @@ namespace Gs2Cdk.Gs2Account.Model
             }
             if (this.clientId != null) {
                 properties["clientId"] = this.clientId;
+            }
+            if (this.allowedClientIds != null) {
+                properties["allowedClientIds"] = this.allowedClientIds;
             }
             if (this.clientSecret != null) {
                 properties["clientSecret"] = this.clientSecret;
@@ -99,6 +104,14 @@ namespace Gs2Cdk.Gs2Account.Model
                     return (string) clientId;
                 })() : default,
                 new OpenIdConnectSettingOptions {
+                    allowedClientIds = properties.TryGetValue("allowedClientIds", out var allowedClientIds) ? new Func<string[]>(() =>
+                    {
+                        return allowedClientIds switch {
+                            string[] v => v.ToArray(),
+                            List<string> v => v.ToArray(),
+                            _ => null
+                        };
+                    })() : null,
                     clientSecret = properties.TryGetValue("clientSecret", out var clientSecret) ? (string)clientSecret : null,
                     appleTeamId = properties.TryGetValue("appleTeamId", out var appleTeamId) ? (string)appleTeamId : null,
                     appleKeyId = properties.TryGetValue("appleKeyId", out var appleKeyId) ? (string)appleKeyId : null,
