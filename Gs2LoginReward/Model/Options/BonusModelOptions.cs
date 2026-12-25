@@ -28,6 +28,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model.Options
         public int? resetHour;
         public string resetHourString;
         public BonusModelRepeat? repeat;
+        public BonusModelResetOnMissedDay? resetOnMissedDay;
         public Reward[] rewards;
         public VerifyAction[] missedReceiveReliefVerifyActions;
         public ConsumeAction[] missedReceiveReliefConsumeActions;

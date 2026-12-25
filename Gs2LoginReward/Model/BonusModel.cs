@@ -33,6 +33,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model
         private int? resetHour;
         private string resetHourString;
         private BonusModelRepeat? repeat;
+        private BonusModelResetOnMissedDay? resetOnMissedDay;
         private Reward[] rewards;
         private VerifyAction[] missedReceiveReliefVerifyActions;
         private ConsumeAction[] missedReceiveReliefConsumeActions;
@@ -50,6 +51,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model
             this.periodEventId = options?.periodEventId;
             this.resetHour = options?.resetHour;
             this.repeat = options?.repeat;
+            this.resetOnMissedDay = options?.resetOnMissedDay;
             this.rewards = options?.rewards;
             this.missedReceiveReliefVerifyActions = options?.missedReceiveReliefVerifyActions;
             this.missedReceiveReliefConsumeActions = options?.missedReceiveReliefConsumeActions;
@@ -78,6 +80,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model
             string name,
             BonusModelMissedReceiveRelief missedReceiveRelief,
             BonusModelRepeat repeat,
+            BonusModelResetOnMissedDay resetOnMissedDay,
             BonusModelModeIsStreamingOptions options = null
         ){
             return (new BonusModel(
@@ -86,6 +89,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model
                 missedReceiveRelief,
                 new BonusModelOptions {
                     repeat = repeat,
+                    resetOnMissedDay = resetOnMissedDay,
                     metadata = options?.metadata,
                     periodEventId = options?.periodEventId,
                     rewards = options?.rewards,
@@ -161,6 +165,10 @@ namespace Gs2Cdk.Gs2LoginReward.Model
                 properties["repeat"] = this.repeat.Value.Str(
                 );
             }
+            if (this.resetOnMissedDay != null) {
+                properties["resetOnMissedDay"] = this.resetOnMissedDay.Value.Str(
+                );
+            }
             if (this.rewards != null) {
                 properties["rewards"] = this.rewards.Select(v => v?.Properties(
                         )).ToList();
@@ -217,6 +225,7 @@ namespace Gs2Cdk.Gs2LoginReward.Model
                         } : null;
                     })(),
                     repeat = properties.TryGetValue("repeat", out var repeat) ? BonusModelRepeatExt.New(repeat as string) : null,
+                    resetOnMissedDay = properties.TryGetValue("resetOnMissedDay", out var resetOnMissedDay) ? BonusModelResetOnMissedDayExt.New(resetOnMissedDay as string) : null,
                     rewards = properties.TryGetValue("rewards", out var rewards) ? new Func<Reward[]>(() =>
                     {
                         return rewards switch {
