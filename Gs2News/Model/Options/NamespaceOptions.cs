@@ -24,6 +24,7 @@ namespace Gs2Cdk.Gs2News.Model.Options
 {
     public class NamespaceOptions {
         public string description;
+        public int? maxPatternCount;
         public LogSetting logSetting;
     }
 }

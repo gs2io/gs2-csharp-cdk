@@ -29,6 +29,7 @@ namespace Gs2Cdk.Gs2News.Model
         private Stack? stack;
         public string name;
         public string description;
+        public int? maxPatternCount;
         public LogSetting logSetting;
 
         public Namespace(
@@ -42,6 +43,7 @@ namespace Gs2Cdk.Gs2News.Model
             this.stack = stack;
             this.name = name;
             this.description = options?.description;
+            this.maxPatternCount = options?.maxPatternCount;
             this.logSetting = options?.logSetting;
             stack.AddResource(
                 this
@@ -68,6 +70,9 @@ namespace Gs2Cdk.Gs2News.Model
             }
             if (this.description != null) {
                 properties["Description"] = this.description;
+            }
+            if (this.maxPatternCount != null) {
+                properties["MaxPatternCount"] = this.maxPatternCount;
             }
             if (this.logSetting != null) {
                 properties["LogSetting"] = this.logSetting?.Properties(
